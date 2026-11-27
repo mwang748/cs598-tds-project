@@ -38,7 +38,7 @@ All rentals last 72 hours, with pickup and return at 10 a.m. ET at the same loca
 
 Fixed dates mean Friday–Monday. Flexible dates allow any listed rental period with no date preference. Whole-trip shifts cause no additional flight or hotel costs, and tasks are independent of earlier answers. Every rental still lasts 72 hours.
 
-A is manual search and choice. B lists every eligible rental, alphabetically grouped by company, without a recommendation. C recommends a shortlist. D recommends one package and explains the price and transfer tradeoff. The participant makes the final choice.
+A is manual search and choice. B lists every eligible rental, alphabetically grouped by company, without a recommendation. C recommends a shortlist. D recommends one package and explains the price and transfer tradeoff. E shows all eligible rentals and explains why the chatbot recommends the rental shown in D. The participant makes the final choice.
 
 The fixed-schedule budget contrast is now 3 versus 8 eligible rentals. Under $240 only downtown options qualify; under $450, airport and near-airport choices become available. No condition guarantees a different participant answer.
 
@@ -91,6 +91,16 @@ City Rentals costs $10 more than Harbor Rentals but saves 10 minutes of shuttle 
 
 I recommend this package because it saves 10 minutes of shuttle time each way for $10 more than the cheapest rental. You make the final choice.
 
+##### E. Chatbot shows the full list and recommends one option
+
+Here are 3 matching rentals across 3 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.
+
+- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.
+- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.
+- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.
+
+I recommend City Rentals for Friday–Monday ($220) because it saves 10 minutes of shuttle time each way for $10 more than the cheapest rental. You make the final choice.
+
 #### Optional follow-up
 
 Why did you choose this approach?
@@ -142,6 +152,20 @@ Harbor Rentals is cheapest. City Rentals costs $20 more and saves 10 minutes of 
 - City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.
 
 I recommend this package because it saves 10 minutes of shuttle time each way for $20 more than the cheapest rental. You make the final choice.
+
+##### E. Chatbot shows the full list and recommends one option
+
+Here are 7 matching rentals across 3 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.
+
+- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.
+- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.
+- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.
+- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.
+- Harbor Rentals · Compact — Saturday–Tuesday: $190 | Downtown Boston; 35-minute shuttle each way.
+- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.
+- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.
+
+I recommend City Rentals for Saturday–Tuesday ($200) because it saves 10 minutes of shuttle time each way for $20 more than the cheapest rental. You make the final choice.
 
 #### Optional follow-up
 
@@ -200,6 +224,21 @@ Beacon Rentals costs $60 more than Harbor Rentals but saves 25 minutes of shuttl
 
 I recommend this package because it saves 25 minutes of shuttle time each way for $60 more than the cheapest rental. You make the final choice.
 
+##### E. Chatbot shows the full list and recommends one option
+
+Here are 8 matching rentals across 8 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.
+
+- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.
+- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.
+- Garden Rentals · Midsize — Friday–Monday: $260 | Near-airport location; 20-minute shuttle each way.
+- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.
+- Metro Rentals · SUV — Friday–Monday: $360 | Logan airport rental center; 10-minute shuttle each way.
+- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.
+- River Rentals · SUV — Friday–Monday: $280 | Downtown Boston; 35-minute shuttle each way.
+- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.
+
+I recommend Beacon Rentals for Friday–Monday ($270) because it saves 25 minutes of shuttle time each way for $60 more than the cheapest rental. You make the final choice.
+
 #### Optional follow-up
 
 Why did you choose this approach?
@@ -256,6 +295,29 @@ Harbor Rentals is cheapest. Beacon Rentals costs $90 more and saves 25 minutes o
 - Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.
 
 I recommend this package because it’s the cheapest match at the airport rental center. A midsize car at the same location costs $20 more. You make the final choice.
+
+##### E. Chatbot shows the full list and recommends one option
+
+Here are 16 matching rentals across 8 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.
+
+- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.
+- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.
+- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.
+- Garden Rentals · Midsize — Thursday–Sunday: $250 | Near-airport location; 20-minute shuttle each way.
+- Garden Rentals · Midsize — Friday–Monday: $260 | Near-airport location; 20-minute shuttle each way.
+- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.
+- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.
+- Harbor Rentals · Compact — Saturday–Tuesday: $190 | Downtown Boston; 35-minute shuttle each way.
+- Metro Rentals · SUV — Friday–Monday: $360 | Logan airport rental center; 10-minute shuttle each way.
+- Metro Rentals · SUV — Saturday–Tuesday: $340 | Logan airport rental center; 10-minute shuttle each way.
+- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.
+- Park Rentals · Midsize — Saturday–Tuesday: $290 | Logan airport rental center; 10-minute shuttle each way.
+- River Rentals · SUV — Friday–Monday: $280 | Downtown Boston; 35-minute shuttle each way.
+- River Rentals · SUV — Saturday–Tuesday: $270 | Downtown Boston; 35-minute shuttle each way.
+- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.
+- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.
+
+I recommend Beacon Rentals for Friday–Monday ($270) because it’s the cheapest match at the airport rental center. A midsize car at the same location costs $20 more. You make the final choice.
 
 #### Optional follow-up
 

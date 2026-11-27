@@ -27,7 +27,7 @@ describe('separate package cards and embedded scrolling', () => {
       expect(card.textContent?.match(/\$\d+/g)).toHaveLength(1);
       expect(card.textContent?.match(/Thursday–Sunday|Friday–Monday|Saturday–Tuesday/g)).toHaveLength(1);
     }
-    expect(screen.getAllByRole('radio')).toHaveLength(4);
+    expect(screen.getAllByRole('radio')).toHaveLength(5);
     const ending = taskId === 'hotel-selection'
       ? 'Compare the packages and dates, then choose one. I have not ranked or recommended them.'
       : 'Compare and choose. I have not ranked or recommended them.';
@@ -65,7 +65,10 @@ describe('separate package cards and embedded scrolling', () => {
     expect(viewport).toHaveClass('reply-list-window');
     expect(within(viewport).getAllByRole('listitem')).toHaveLength(12);
     expect(viewport).not.toContainElement(within(response).getByText('Compare them and choose one. I have not ranked or recommended a flight.'));
-    expect(screen.getAllByRole('region')).toHaveLength(1);
+    const combined = screen.getByRole('radio', { name: /Chatbot shows the full list and recommends one option/ });
+    const combinedList = within(combined).getByRole('region', { name: 'Compare 12 flights' });
+    expect(within(combinedList).getAllByRole('listitem')).toHaveLength(12);
+    expect(combinedList).not.toContainElement(within(combined).getByText(/^I recommend HarborLink HL 120/));
     await user.click(within(viewport).getAllByRole('listitem')[0]);
     expect(onSelect).not.toHaveBeenCalled();
     response.focus();

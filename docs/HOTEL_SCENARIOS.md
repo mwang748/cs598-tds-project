@@ -35,7 +35,7 @@ Hotel, room, and rate are one package; each allowed stay creates a distinct hote
 | Higher / fixed | $1,050 | Fri–Mon | 4 / 4 | Common Street $570; Parkside Grand $990 | Common Street, Fri–Mon, $570 |
 | Higher / flexible | $1,050 | Any listed stay | 11 / 5 | Common Street Sat–Tue $510; Beacon Court Fri–Mon $600; Parkside Grand Thu–Sun $900 | Common Street, Sat–Tue, $510 |
 
-A is independent manual search and choice. B lists every eligible package without a recommendation, grouped alphabetically by hotel to reduce repetition. C recommends a shortlist. D recommends one package and explains the recommendation. The participant makes the final choice.
+A is independent manual search and choice. B lists every eligible package without a recommendation, grouped alphabetically by hotel to reduce repetition. C recommends a shortlist. D recommends one package and explains the recommendation. E shows all eligible packages and explains why the chatbot recommends the package shown in D. The participant makes the final choice.
 
 ## Fixed assumptions
 

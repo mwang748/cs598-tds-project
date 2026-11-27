@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "studyId": "boston-travel-study",
-  "contentVersion": "draft-26",
+  "contentVersion": "draft-27",
   "title": "AI Travel Assistant Study",
   "stimulusLabel": "Study details",
   "openingBrief": {
@@ -217,6 +217,11 @@
               "id": "D",
               "kind": "chatbot",
               "text": "Chatbot recommends one option\n\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nI recommend Lakefront LF 222 because it departs in your preferred time window and only costs $25 more than the earlier flight. You make the final choice."
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are both flights that meet your requirements, in departure order:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nI recommend Lakefront LF 222 because it departs in your preferred time window and only costs $25 more than the earlier flight. You make the final choice."
             }
           ]
         },
@@ -269,6 +274,11 @@
               "id": "D",
               "kind": "chatbot",
               "text": "Chatbot recommends one option\n\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n\nI recommend this package because it fits your budget and is a 10-minute walk to Boston Common. You make the final choice."
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nI found three hotels that meet your requirements. Each offers a Standard Queen room for Friday through Monday. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n\nI recommend Common Street. It saves you $30 compared with Beacon Court and adds five minutes to your walk. Harbor Point would save you another $20, but the walk would be twice as long. You make the final choice."
             }
           ],
           "researcherMetadata": {
@@ -355,6 +365,11 @@
               "id": "D",
               "kind": "chatbot",
               "text": "Chatbot recommends one option\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n\nI recommend this package because it saves 10 minutes of shuttle time each way for $10 more than the cheapest rental. You make the final choice."
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are 3 matching rentals across 3 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nI recommend City Rentals for Friday–Monday ($220) because it saves 10 minutes of shuttle time each way for $10 more than the cheapest rental. You make the final choice."
             }
           ],
           "researcherMetadata": {
@@ -485,6 +500,11 @@
               "id": "D",
               "kind": "chatbot",
               "text": "Chatbot recommends one option\n\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n\nI recommend HarborLink HL 120 ($310). It avoids an early-morning or late-evening departure and costs $45 more than the cheapest flight. You make the final choice."
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are all 6 matching flights, in departure order:\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Meridian Jet MJ 308 | ORD 7:15 a.m. CT → BOS 10:40 a.m. ET | $290 total\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n- HarborLink Airways HL 126 | ORD 8:00 p.m. CT → BOS 11:25 p.m. ET | $335 total\n\nI recommend HarborLink HL 120 ($310). It avoids an early-morning or late-evening departure and costs $45 more than the cheapest flight. You make the final choice."
             }
           ]
         },
@@ -534,6 +554,11 @@
               "id": "D",
               "kind": "chatbot",
               "text": "Chatbot recommends one option\n\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n\nI recommend this package because it’s the cheapest match and is a 10-minute walk to Boston Common. You make the final choice."
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nI found 8 matching hotel/room/date packages across 4 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Thursday–Sunday: $540 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Garden Square · Standard Queen — Thursday–Sunday: $550 | 15-minute walk to Boston Common.\n- Garden Square · Standard Queen — Saturday–Tuesday: $580 | 15-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Saturday–Tuesday: $520 | 20-minute walk to Boston Common.\n\nI recommend Common Street for Saturday–Tuesday ($510) because it’s the cheapest match and is a 10-minute walk to Boston Common. You make the final choice."
             }
           ],
           "researcherMetadata": {
@@ -657,6 +682,11 @@
               "id": "D",
               "kind": "chatbot",
               "text": "Chatbot recommends one option\n\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n\nI recommend this package because it saves 10 minutes of shuttle time each way for $20 more than the cheapest rental. You make the final choice."
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are 7 matching rentals across 3 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Saturday–Tuesday: $190 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nI recommend City Rentals for Saturday–Tuesday ($200) because it saves 10 minutes of shuttle time each way for $20 more than the cheapest rental. You make the final choice."
             }
           ],
           "researcherMetadata": {
@@ -840,6 +870,11 @@
               "id": "D",
               "kind": "chatbot",
               "text": "Chatbot recommends one option\n\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nI recommend Lakefront LF 222 ($345). It’s the cheapest flight in your preferred window and costs $25 more than the cheapest eligible flight. You make the final choice."
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are all 5 matching flights, in departure order:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 218 | ORD 9:50 a.m. CT → BOS 1:15 p.m. ET | $410 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 116 | ORD 11:50 a.m. CT → BOS 3:15 p.m. ET | $520 total\n\nI recommend Lakefront LF 222 ($345). It’s the cheapest flight in your preferred window and costs $25 more than the cheapest eligible flight. You make the final choice."
             }
           ]
         },
@@ -889,6 +924,11 @@
               "id": "D",
               "kind": "chatbot",
               "text": "Chatbot recommends one option\n\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n\nI recommend this package because it fits your budget and is a 10-minute walk to Boston Common. You make the final choice."
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nI found 4 matching hotel/room/date packages across 4 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n\nI recommend Common Street for Friday–Monday ($570) because it fits your budget and is a 10-minute walk to Boston Common. You make the final choice."
             }
           ],
           "researcherMetadata": {
@@ -980,6 +1020,11 @@
               "id": "D",
               "kind": "chatbot",
               "text": "Chatbot recommends one option\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n\nI recommend this package because it saves 25 minutes of shuttle time each way for $60 more than the cheapest rental. You make the final choice."
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are 8 matching rentals across 8 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- Garden Rentals · Midsize — Friday–Monday: $260 | Near-airport location; 20-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Metro Rentals · SUV — Friday–Monday: $360 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n- River Rentals · SUV — Friday–Monday: $280 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nI recommend Beacon Rentals for Friday–Monday ($270) because it saves 25 minutes of shuttle time each way for $60 more than the cheapest rental. You make the final choice."
             }
           ],
           "researcherMetadata": {
@@ -1166,6 +1211,11 @@
               "id": "D",
               "kind": "chatbot",
               "text": "Chatbot recommends one option\n\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n\nI recommend HarborLink HL 120 ($310). It avoids an early-morning or late-evening departure and costs $45 more than the cheapest flight. You make the final choice."
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are all 12 matching flights, in departure order:\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Meridian Jet MJ 308 | ORD 7:15 a.m. CT → BOS 10:40 a.m. ET | $290 total\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 218 | ORD 9:50 a.m. CT → BOS 1:15 p.m. ET | $410 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 116 | ORD 11:50 a.m. CT → BOS 3:15 p.m. ET | $520 total\n- Meridian Jet MJ 320 | ORD 1:10 p.m. CT → BOS 4:35 p.m. ET | $390 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n- Lakefront Air LF 228 | ORD 4:20 p.m. CT → BOS 7:45 p.m. ET | $480 total\n- Meridian Jet MJ 326 | ORD 6:40 p.m. CT → BOS 10:00 p.m. ET | $560 total\n- HarborLink Airways HL 126 | ORD 8:00 p.m. CT → BOS 11:25 p.m. ET | $335 total\n\nI recommend HarborLink HL 120 ($310). It avoids an early-morning or late-evening departure and costs $45 more than the cheapest flight. You make the final choice."
             }
           ]
         },
@@ -1215,6 +1265,11 @@
               "id": "D",
               "kind": "chatbot",
               "text": "Chatbot recommends one option\n\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n\nI recommend this package because it’s the cheapest match and is a 10-minute walk to Boston Common. You make the final choice."
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nI found 11 matching hotel/room/date packages across 5 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Thursday–Sunday: $540 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Garden Square · Standard Queen — Thursday–Sunday: $550 | 15-minute walk to Boston Common.\n- Garden Square · Standard Queen — Saturday–Tuesday: $580 | 15-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Saturday–Tuesday: $520 | 20-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Thursday–Sunday: $900 | 2-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Saturday–Tuesday: $930 | 2-minute walk to Boston Common.\n\nI recommend Common Street for Saturday–Tuesday ($510) because it’s the cheapest match and is a 10-minute walk to Boston Common. You make the final choice."
             }
           ],
           "researcherMetadata": {
@@ -1363,6 +1418,11 @@
               "id": "D",
               "kind": "chatbot",
               "text": "Chatbot recommends one option\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n\nI recommend this package because it’s the cheapest match at the airport rental center. A midsize car at the same location costs $20 more. You make the final choice."
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are 16 matching rentals across 8 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- Garden Rentals · Midsize — Thursday–Sunday: $250 | Near-airport location; 20-minute shuttle each way.\n- Garden Rentals · Midsize — Friday–Monday: $260 | Near-airport location; 20-minute shuttle each way.\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Saturday–Tuesday: $190 | Downtown Boston; 35-minute shuttle each way.\n- Metro Rentals · SUV — Friday–Monday: $360 | Logan airport rental center; 10-minute shuttle each way.\n- Metro Rentals · SUV — Saturday–Tuesday: $340 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Saturday–Tuesday: $290 | Logan airport rental center; 10-minute shuttle each way.\n- River Rentals · SUV — Friday–Monday: $280 | Downtown Boston; 35-minute shuttle each way.\n- River Rentals · SUV — Saturday–Tuesday: $270 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nI recommend Beacon Rentals for Friday–Monday ($270) because it’s the cheapest match at the airport rental center. A midsize car at the same location costs $20 more. You make the final choice."
             }
           ],
           "researcherMetadata": {

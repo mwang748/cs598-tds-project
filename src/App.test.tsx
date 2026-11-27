@@ -82,7 +82,7 @@ describe('participant and researcher flows', () => {
       const manual = screen.getByRole('radio', { name: /Search and choose myself/ });
       const followUp = screen.getByRole('region', { name: 'Optional follow-up' });
       expect(within(followUp).getByRole('textbox', { name: 'Why did you choose this approach?' })).toHaveAccessibleDescription('A short answer is fine.');
-      expect(replies).toHaveLength(4);
+      expect(replies).toHaveLength(5);
       expect(replies.at(-1)).toBe(manual);
       expect(screen.getByRole('heading', { name: 'Which chatbot response would best help you choose a flight?' })).toBeVisible();
       expect(screen.getByText('Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.')).toBeVisible();
@@ -131,11 +131,11 @@ describe('participant and researcher flows', () => {
       expect(secondSingleRecommendation).toHaveTextContent('I recommend HarborLink HL 120 ($310).');
       expect(secondSingleRecommendation).toHaveTextContent('costs $45 more than the cheapest flight.');
       expect(secondSingleRecommendation).toHaveTextContent('You make the final choice.');
-      await user.click(secondRecommendation);
+      await user.click(screen.getByRole('radio', { name: /Chatbot shows the full list and recommends one option/ }));
       await user.click(screen.getByRole('button', { name: /^Back$/ }));
       expect(screen.getByRole('radio', { name: /Search and choose myself/ })).toHaveAttribute('aria-checked', 'true');
       await user.click(screen.getByRole('button', { name: 'Next task' }));
-      expect(screen.getByRole('radio', { name: /Chatbot recommends a shortlist; I choose/ })).toHaveAttribute('aria-checked', 'true');
+      expect(screen.getByRole('radio', { name: /Chatbot shows the full list and recommends one option/ })).toHaveAttribute('aria-checked', 'true');
       await user.click(screen.getByRole('button', { name: 'Next task' }));
       expect(screen.getByText('Boston · Flexible budget, tight schedule')).toBeVisible();
       expect(screen.getByRole('heading', { name: 'Finding and choosing a flight' })).toBeVisible();
