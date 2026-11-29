@@ -112,9 +112,12 @@ describe('participant and researcher flows', () => {
       await user.click(screen.getByRole('button', { name: 'Next task' }));
       expect(screen.getByRole('heading', { name: 'Finding and choosing a flight' })).toBeVisible();
       expect(screen.getByText('Boston · Tight budget, flexible schedule')).toBeVisible();
-      const changedSchedule = screen.getByText(/^What changed: Your departure time is now flexible/);
-      expect(changedSchedule).toBeVisible();
-      expect(changedSchedule.tagName).toBe('STRONG');
+      const changedSchedule = screen.getByText(/^What changed since the last scenario/);
+      expect(Array.from(changedSchedule.querySelectorAll('strong'), node => node.textContent)).toEqual([
+        'any time on Friday', 'no preferred departure time',
+      ]);
+      const question = screen.getByRole('heading', { name: /Which chatbot response would best help you choose a flight/ });
+      expect(question.querySelector('strong')).toHaveTextContent('choose a flight');
       expect(screen.getByText(/Your \$350 maximum budget is unchanged/)).toBeVisible();
       expect(screen.queryByText('Consider the tradeoff between price and departure time.')).not.toBeInTheDocument();
       expect(screen.queryByRole('heading', { name: 'Flight reservation' })).not.toBeInTheDocument();

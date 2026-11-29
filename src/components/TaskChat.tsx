@@ -3,6 +3,7 @@ import { ClipboardList } from 'lucide-react';
 import type { Checkpoint } from '../content/schema';
 import { Blocks } from './Blocks';
 import { Choices } from './Choices';
+import { EmphasizedText } from './EmphasizedText';
 
 interface Props {
   checkpoint: Checkpoint;
@@ -29,13 +30,13 @@ export function TaskChat({ checkpoint, headingRef, selected, followUpAnswer, onS
     </section>}
     <div className="question-section">
       <div className="question-heading">
-        <h2>{checkpoint.question}</h2>
+        <h2 aria-label={checkpoint.question}><EmphasizedText text={checkpoint.question} phrases={checkpoint.questionBoldPhrases} /></h2>
         {choiceInstruction && <p className="task-instruction">{choiceInstruction}</p>}
       </div>
       <Choices checkpoint={checkpoint} selected={selected} onSelect={onSelect} />
       {checkpoint.followUp && <section className="instruction-panel follow-up" aria-labelledby="follow-up-heading">
         <h3 id="follow-up-heading" className="instruction-label">Optional follow-up</h3>
-        <label htmlFor="task-follow-up" className="composer-label">{checkpoint.followUp}</label>
+        <label htmlFor="task-follow-up" className="composer-label"><EmphasizedText text={checkpoint.followUp} phrases={checkpoint.followUpBoldPhrases} /></label>
         <p id="task-follow-up-help" className="task-instruction">A short answer is fine.</p>
         <textarea
           id="task-follow-up"

@@ -2,24 +2,27 @@ import { z } from 'zod';
 
 const text = z.string().refine(value => value.trim().length > 0, 'Required text cannot be blank');
 const id = text.refine(value => value.trim() === value, 'IDs cannot start or end with whitespace');
+const boldPhrases = z.array(text).optional();
 
 export const blockSchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('paragraph'), text, emphasis: z.boolean().optional() }).strict(),
+  z.object({ type: z.literal('paragraph'), text, emphasis: z.boolean().optional(), boldPhrases }).strict(),
   z.object({ type: z.literal('bullet-list'), items: z.array(text).min(1, 'Add at least one list item') }).strict(),
   z.object({ type: z.literal('table'), columns: z.array(text).min(1), rows: z.array(z.array(z.string())).min(1) }).strict(),
 ]);
 
 const briefSchema = z.object({ title: text, blocks: z.array(blockSchema).min(1) }).strict();
 
-const optionSchema = z.object({ id, kind: z.enum(['manual', 'chatbot']), text }).strict();
+const optionSchema = z.object({ id, kind: z.enum(['manual', 'chatbot']), text, boldPhrases }).strict();
 const checkpointSchema = z.object({
   id, title: text,
   context: z.array(blockSchema).optional(),
   taskInstruction: text.optional(),
   travelerMessage: text.optional(),
   question: text,
+  questionBoldPhrases: boldPhrases,
   choiceInstruction: text.optional(),
   followUp: text.optional(),
+  followUpBoldPhrases: boldPhrases,
   responseType: z.literal('single-choice'),
   optionLayout: z.literal('cards').optional(),
   optionAvatar: z.literal('human').optional(),

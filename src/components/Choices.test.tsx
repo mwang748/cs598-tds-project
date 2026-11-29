@@ -68,7 +68,9 @@ describe('separate package cards and embedded scrolling', () => {
     const combined = screen.getByRole('radio', { name: /Chatbot shows the full list and recommends one option/ });
     const combinedList = within(combined).getByRole('region', { name: 'Compare 12 flights' });
     expect(within(combinedList).getAllByRole('listitem')).toHaveLength(12);
-    expect(combinedList).not.toContainElement(within(combined).getByText(/^I recommend HarborLink HL 120/));
+    const topPick = within(combined).getByText('HarborLink HL 120', { selector: 'strong' });
+    expect(combinedList).not.toContainElement(topPick);
+    expect(within(combined).getByText('the full list', { selector: 'strong' })).toBeVisible();
     await user.click(within(viewport).getAllByRole('listitem')[0]);
     expect(onSelect).not.toHaveBeenCalled();
     response.focus();

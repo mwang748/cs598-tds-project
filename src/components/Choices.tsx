@@ -38,7 +38,7 @@ export function Choices({ checkpoint, selected, onSelect }: {
         if (next !== undefined) { event.preventDefault(); onSelect(options[next].id); refs.current[next]?.focus(); }
       }}
     >
-      <ResponseCard text={option.text} action={action} selected={checked} />
+      <ResponseCard text={option.text} boldPhrases={option.boldPhrases} action={action} selected={checked} />
     </div>;
   }
 

@@ -88,7 +88,7 @@ h1 { font-size: 23px; font-weight: 600; line-height: 1.4; letter-spacing: -.5px;
   font-size: 14px;
   line-height: 1.65;
 }
-.instruction-callout strong { display: block; margin-bottom: 4px; }
+.welcome-instructions .instruction-callout strong { display: block; margin-bottom: 4px; }
 .welcome-instructions > p:not(.instruction-callout) { font-size: 14px; line-height: 1.75; }
 .welcome-introduction { white-space: pre-line; }
 .welcome-instructions ul, .welcome-instructions ol { padding-left: 20px; margin: 16px 0 0; font-size: 14px; line-height: 1.75; }

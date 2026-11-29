@@ -44,6 +44,7 @@ Scenario IDs must be unique. Summary labels need not correspond to any fixed cat
 | `taskInstruction` | string, optional | Legacy field accepted for compatibility; not displayed in the direct-choice flow. |
 | `travelerMessage` | string, optional | Legacy field accepted for compatibility; not displayed. Participants do not enter an opening message. |
 | `question` | string | Exact nonblank question wording, displayed above choices and included in the export. An identical context paragraph is omitted from the screen to avoid repetition. |
+| `questionBoldPhrases`, `followUpBoldPhrases` | string arrays, optional | Phrases to display in bold within the question or follow-up prompt. Matches use exact text and capitalization. |
 | `choiceInstruction` | string, optional | Guidance shown between the question and its choices. When omitted, mixed chatbot and manual choices in the chat layout show a default instruction. |
 | `followUp` | string, optional | Written prompt shown below the replies. A participant can select a reply, submit a written approach, or do both. |
 | `responseType` | string | Exactly `"single-choice"`. Other types are rejected. |
@@ -56,7 +57,7 @@ Each checkpoint shows the context, question, and authored alternatives immediate
 ## Option
 
 ```json
-{"id":"compare","kind":"chatbot","text":"Here are the alternatives. You can choose."}
+{"id":"compare","kind":"chatbot","text":"Here are the alternatives. You can choose.","boldPhrases":["You can choose"]}
 ```
 
 `id` must be nonblank and unique within the checkpoint. `kind` is either `"chatbot"` or `"manual"`; it describes the source of the approach, not an authority category. By default, chatbot replies use speech bubbles with a robot icon and manual choices use flat action cards with a radio circle. Both appear in the same list. Participants can select one option per task across both kinds. `text` is the complete, nonblank response wording. Manual choices are optional: remove them or add them through JSON. Authority levels, products and research constructs are not enumerated in application code.
@@ -71,7 +72,7 @@ Answers are stored against `[scenario ID, checkpoint ID]`, with the selected opt
 {"type":"paragraph","text":"Imagine planning a three-night trip."}
 ```
 
-Add `"emphasis": true` to display a paragraph as a bold callout, for example to highlight what changed between scenarios.
+Add `"emphasis": true` to display a paragraph as a callout. Add an optional `boldPhrases` array to emphasize only the matching phrases within it. Paragraphs can also use `boldPhrases` without a callout.
 
 ### Bullet list
 

@@ -1,3 +1,5 @@
+import { EmphasizedText } from './EmphasizedText';
+
 const listLine = /^\s*([-*•]|\d+[.)])\s+(.+)$/u;
 const flightLine = /^([^|\n]+) \| ([A-Z]{3} .+?) → ([A-Z]{3} .+?) \| (\$[\d,.]+ total)$/u;
 
@@ -32,7 +34,7 @@ function ListItemText({ text }: { text: string }) {
   </span>;
 }
 
-export function ReplyText({ text }: { text: string }) {
+export function ReplyText({ text, boldPhrases }: { text: string; boldPhrases?: string[] }) {
   return <span className="reply-copy">
     {text.trim().split(/\r?\n(?:[ \t]*\r?\n)+/).map((paragraph, index) => {
       const lines = paragraph.split(/\r?\n/);
@@ -43,7 +45,7 @@ export function ReplyText({ text }: { text: string }) {
       if (items.length !== lines.length) {
         const flight = paragraph.match(flightLine);
         if (flight) return <span className="reply-flight-summary" key={index}><FlightDetails flight={flight} /></span>;
-        return <span className="reply-paragraph" key={index}>{paragraph}</span>;
+        return <span className="reply-paragraph" key={index}><EmphasizedText text={paragraph} phrases={boldPhrases} /></span>;
       }
       const scrollLabel = items.length >= 12 && items.every(item => flightLine.test(item.text))
         ? 'flights'

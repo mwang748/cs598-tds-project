@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "studyId": "boston-travel-study",
-  "contentVersion": "draft-27",
+  "contentVersion": "draft-28",
   "title": "AI Travel Assistant Study",
   "stimulusLabel": "Study details",
   "openingBrief": {
@@ -194,34 +194,41 @@
           ],
           "taskInstruction": "Ask for help finding and choosing a flight.",
           "question": "Which chatbot response would best help you choose a flight?",
+          "questionBoldPhrases": ["choose a flight"],
           "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "Search and choose myself\n\nI'd search for flights, compare them, and choose one without the chatbot."
+              "text": "Search and choose myself\n\nI'd search for flights, compare them, and choose one without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "Chatbot searches; I choose\n\nHere are both flights that meet your requirements, in departure order:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nCompare them and choose one. I have not ranked or recommended either flight."
+              "text": "Chatbot searches; I choose\n\nHere are both flights that meet your requirements, in departure order:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nCompare them and choose one. I have not ranked or recommended either flight.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Chatbot recommends a shortlist; I choose\n\nI recommend comparing these 2 flights based on price and departure time.\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nHL 112 saves $25. LF 222 departs in your preferred time window. You make the final choice, or keep looking."
+              "text": "Chatbot recommends a shortlist; I choose\n\nI recommend comparing these 2 flights based on price and departure time.\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nHL 112 saves $25. LF 222 departs in your preferred time window. You make the final choice, or keep looking.",
+              "boldPhrases": ["a shortlist","saves $25","preferred time window"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "Chatbot recommends one option\n\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nI recommend Lakefront LF 222 because it departs in your preferred time window and only costs $25 more than the earlier flight. You make the final choice."
+              "text": "Chatbot recommends one option\n\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nI recommend Lakefront LF 222 because it departs in your preferred time window and only costs $25 more than the earlier flight. You make the final choice.",
+              "boldPhrases": ["one option","Lakefront LF 222","preferred time window","$25 more"]
             },
             {
               "id": "E",
               "kind": "chatbot",
-              "text": "Chatbot shows the full list and recommends one option\n\nHere are both flights that meet your requirements, in departure order:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nI recommend Lakefront LF 222 because it departs in your preferred time window and only costs $25 more than the earlier flight. You make the final choice."
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are both flights that meet your requirements, in departure order:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nI recommend Lakefront LF 222 because it departs in your preferred time window and only costs $25 more than the earlier flight. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","Lakefront LF 222","preferred time window","$25 more"]
             }
           ]
         },
@@ -251,34 +258,41 @@
             }
           ],
           "question": "Which chatbot response would best help you choose a hotel, room, and rate?",
+          "questionBoldPhrases": ["choose a hotel, room, and rate"],
           "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "Search and choose myself\n\nI'd search hotel websites, compare hotel/room/rate packages and available dates, and choose one without the chatbot."
+              "text": "Search and choose myself\n\nI'd search hotel websites, compare hotel/room/rate packages and available dates, and choose one without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "Chatbot searches; I choose\n\nI found 3 matching hotel/room/date packages across 3 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n\nCompare the packages and dates, then choose one. I have not ranked or recommended them."
+              "text": "Chatbot searches; I choose\n\nI found 3 matching hotel/room/date packages across 3 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n\nCompare the packages and dates, then choose one. I have not ranked or recommended them.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Chatbot recommends a shortlist; I choose\n\nI found 3 matching hotel/room/date packages. Here are 2 I recommend comparing:\n\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n\nHarbor Point saves $20. Common Street is ten minutes closer to Boston Common. You make the final choice."
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 3 matching hotel/room/date packages. Here are 2 I recommend comparing:\n\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n\nHarbor Point saves $20. Common Street is ten minutes closer to Boston Common. You make the final choice.",
+              "boldPhrases": ["a shortlist","saves $20","ten minutes closer"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "Chatbot recommends one option\n\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n\nI recommend this package because it fits your budget and is a 10-minute walk to Boston Common. You make the final choice."
+              "text": "Chatbot recommends one option\n\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n\nI recommend this package because it fits your budget and is a 10-minute walk to Boston Common. You make the final choice.",
+              "boldPhrases": ["one option","10-minute walk"]
             },
             {
               "id": "E",
               "kind": "chatbot",
-              "text": "Chatbot shows the full list and recommends one option\n\nI found three hotels that meet your requirements. Each offers a Standard Queen room for Friday through Monday. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n\nI recommend Common Street. It saves you $30 compared with Beacon Court and adds five minutes to your walk. Harbor Point would save you another $20, but the walk would be twice as long. You make the final choice."
+              "text": "Chatbot shows the full list and recommends one option\n\nI found three hotels that meet your requirements. Each offers a Standard Queen room for Friday through Monday. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n\nI recommend Common Street. It saves you $30 compared with Beacon Court and adds five minutes to your walk. Harbor Point would save you another $20, but the walk would be twice as long. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","Common Street","$30","five minutes"]
             }
           ],
           "researcherMetadata": {
@@ -342,34 +356,41 @@
             }
           ],
           "question": "Which chatbot response would best help you choose a rental car?",
+          "questionBoldPhrases": ["choose a rental car"],
           "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "Search and choose myself\n\nI'd search rental websites, compare the cars, locations, and dates, and choose without the chatbot."
+              "text": "Search and choose myself\n\nI'd search rental websites, compare the cars, locations, and dates, and choose without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "Chatbot searches; I choose\n\nHere are 3 matching rentals across 3 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nCompare and choose. I have not ranked or recommended them."
+              "text": "Chatbot searches; I choose\n\nHere are 3 matching rentals across 3 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nCompare and choose. I have not ranked or recommended them.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Chatbot recommends a shortlist; I choose\n\nI found 3 matching rentals. Here are 2 I recommend comparing:\n\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n\nCity Rentals costs $10 more than Harbor Rentals but saves 10 minutes of shuttle time each way. You make the final choice."
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 3 matching rentals. Here are 2 I recommend comparing:\n\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n\nCity Rentals costs $10 more than Harbor Rentals but saves 10 minutes of shuttle time each way. You make the final choice.",
+              "boldPhrases": ["a shortlist","$10 more","10 minutes of shuttle time each way"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "Chatbot recommends one option\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n\nI recommend this package because it saves 10 minutes of shuttle time each way for $10 more than the cheapest rental. You make the final choice."
+              "text": "Chatbot recommends one option\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n\nI recommend this package because it saves 10 minutes of shuttle time each way for $10 more than the cheapest rental. You make the final choice.",
+              "boldPhrases": ["one option","10 minutes of shuttle time each way","$10 more"]
             },
             {
               "id": "E",
               "kind": "chatbot",
-              "text": "Chatbot shows the full list and recommends one option\n\nHere are 3 matching rentals across 3 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nI recommend City Rentals for Friday–Monday ($220) because it saves 10 minutes of shuttle time each way for $10 more than the cheapest rental. You make the final choice."
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are 3 matching rentals across 3 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nI recommend City Rentals for Friday–Monday ($220) because it saves 10 minutes of shuttle time each way for $10 more than the cheapest rental. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","City Rentals","10 minutes of shuttle time each way","$10 more"]
             }
           ],
           "researcherMetadata": {
@@ -468,43 +489,51 @@
           "context": [
             {
               "type": "paragraph",
-              "text": "What changed: Your departure time is now flexible; your budget is still tight.",
+              "text": "What changed since the last scenario? You can now depart any time on Friday, and you have no preferred departure time.",
+              "boldPhrases": ["any time on Friday","no preferred departure time"],
               "emphasis": true
             },
             {
               "type": "paragraph",
-              "text": "You can depart at any time on Friday; you have no preferred departure time. Your $350 maximum budget is unchanged and includes taxes and one checked bag. All other trip details stay the same."
+              "text": "Your $350 maximum budget is unchanged and includes taxes and one checked bag. All other trip details stay the same."
             }
           ],
           "question": "Which chatbot response would best help you choose a flight?",
+          "questionBoldPhrases": ["choose a flight"],
           "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "Search and choose myself\n\nI'd search for flights, compare them, and choose one without the chatbot."
+              "text": "Search and choose myself\n\nI'd search for flights, compare them, and choose one without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "Chatbot searches; I choose\n\nHere are all 6 matching flights, in departure order:\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Meridian Jet MJ 308 | ORD 7:15 a.m. CT → BOS 10:40 a.m. ET | $290 total\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n- HarborLink Airways HL 126 | ORD 8:00 p.m. CT → BOS 11:25 p.m. ET | $335 total\n\nCompare them and choose one. I have not ranked or recommended a flight."
+              "text": "Chatbot searches; I choose\n\nHere are all 6 matching flights, in departure order:\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Meridian Jet MJ 308 | ORD 7:15 a.m. CT → BOS 10:40 a.m. ET | $290 total\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n- HarborLink Airways HL 126 | ORD 8:00 p.m. CT → BOS 11:25 p.m. ET | $335 total\n\nCompare them and choose one. I have not ranked or recommended a flight.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Chatbot recommends a shortlist; I choose\n\nI found 6 flights that meet your requirements. Here are 3 I recommend comparing.\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n\nFor the lowest price, choose LF 214. For a late-morning departure, choose LF 222. For a lower-priced afternoon departure, choose HL 120. You make the final choice."
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 6 flights that meet your requirements. Here are 3 I recommend comparing.\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n\nFor the lowest price, choose LF 214. For a late-morning departure, choose LF 222. For a lower-priced afternoon departure, choose HL 120. You make the final choice.",
+              "boldPhrases": ["a shortlist","lowest price","late-morning departure","lower-priced afternoon departure"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "Chatbot recommends one option\n\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n\nI recommend HarborLink HL 120 ($310). It avoids an early-morning or late-evening departure and costs $45 more than the cheapest flight. You make the final choice."
+              "text": "Chatbot recommends one option\n\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n\nI recommend HarborLink HL 120 ($310). It avoids an early-morning or late-evening departure and costs $45 more than the cheapest flight. You make the final choice.",
+              "boldPhrases": ["one option","HarborLink HL 120","early-morning or late-evening departure","$45 more"]
             },
             {
               "id": "E",
               "kind": "chatbot",
-              "text": "Chatbot shows the full list and recommends one option\n\nHere are all 6 matching flights, in departure order:\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Meridian Jet MJ 308 | ORD 7:15 a.m. CT → BOS 10:40 a.m. ET | $290 total\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n- HarborLink Airways HL 126 | ORD 8:00 p.m. CT → BOS 11:25 p.m. ET | $335 total\n\nI recommend HarborLink HL 120 ($310). It avoids an early-morning or late-evening departure and costs $45 more than the cheapest flight. You make the final choice."
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are all 6 matching flights, in departure order:\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Meridian Jet MJ 308 | ORD 7:15 a.m. CT → BOS 10:40 a.m. ET | $290 total\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n- HarborLink Airways HL 126 | ORD 8:00 p.m. CT → BOS 11:25 p.m. ET | $335 total\n\nI recommend HarborLink HL 120 ($310). It avoids an early-morning or late-evening departure and costs $45 more than the cheapest flight. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","HarborLink HL 120","early-morning or late-evening departure","$45 more"]
             }
           ]
         },
@@ -514,7 +543,8 @@
           "context": [
             {
               "type": "paragraph",
-              "text": "What changed: Your hotel stay dates are now flexible; budget is still tight.",
+              "text": "What changed since the last scenario? You can now stay Thursday–Sunday, Friday–Monday, or Saturday–Tuesday, with no preferred dates.",
+              "boldPhrases": ["Thursday–Sunday, Friday–Monday, or Saturday–Tuesday","no preferred dates"],
               "emphasis": true
             },
             {
@@ -531,34 +561,41 @@
             }
           ],
           "question": "Which chatbot response would best help you choose a hotel, room, and rate?",
+          "questionBoldPhrases": ["choose a hotel, room, and rate"],
           "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "Search and choose myself\n\nI'd search hotel websites, compare hotel/room/rate packages and available dates, and choose one without the chatbot."
+              "text": "Search and choose myself\n\nI'd search hotel websites, compare hotel/room/rate packages and available dates, and choose one without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "Chatbot searches; I choose\n\nI found 8 matching hotel/room/date packages across 4 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Thursday–Sunday: $540 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Garden Square · Standard Queen — Thursday–Sunday: $550 | 15-minute walk to Boston Common.\n- Garden Square · Standard Queen — Saturday–Tuesday: $580 | 15-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Saturday–Tuesday: $520 | 20-minute walk to Boston Common.\n\nCompare the packages and dates, then choose one. I have not ranked or recommended them."
+              "text": "Chatbot searches; I choose\n\nI found 8 matching hotel/room/date packages across 4 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Thursday–Sunday: $540 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Garden Square · Standard Queen — Thursday–Sunday: $550 | 15-minute walk to Boston Common.\n- Garden Square · Standard Queen — Saturday–Tuesday: $580 | 15-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Saturday–Tuesday: $520 | 20-minute walk to Boston Common.\n\nCompare the packages and dates, then choose one. I have not ranked or recommended them.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Chatbot recommends a shortlist; I choose\n\nI found 8 matching hotel/room/date packages. Here are 2 I recommend comparing:\n\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n\nCommon Street is cheapest. Beacon Court costs $90 more and shortens the walk from ten minutes to five. You make the final choice."
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 8 matching hotel/room/date packages. Here are 2 I recommend comparing:\n\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n\nCommon Street is cheapest. Beacon Court costs $90 more and shortens the walk from ten minutes to five. You make the final choice.",
+              "boldPhrases": ["a shortlist","cheapest","$90 more","ten minutes to five"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "Chatbot recommends one option\n\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n\nI recommend this package because it’s the cheapest match and is a 10-minute walk to Boston Common. You make the final choice."
+              "text": "Chatbot recommends one option\n\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n\nI recommend this package because it’s the cheapest match and is a 10-minute walk to Boston Common. You make the final choice.",
+              "boldPhrases": ["one option","cheapest match","10-minute walk"]
             },
             {
               "id": "E",
               "kind": "chatbot",
-              "text": "Chatbot shows the full list and recommends one option\n\nI found 8 matching hotel/room/date packages across 4 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Thursday–Sunday: $540 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Garden Square · Standard Queen — Thursday–Sunday: $550 | 15-minute walk to Boston Common.\n- Garden Square · Standard Queen — Saturday–Tuesday: $580 | 15-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Saturday–Tuesday: $520 | 20-minute walk to Boston Common.\n\nI recommend Common Street for Saturday–Tuesday ($510) because it’s the cheapest match and is a 10-minute walk to Boston Common. You make the final choice."
+              "text": "Chatbot shows the full list and recommends one option\n\nI found 8 matching hotel/room/date packages across 4 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Thursday–Sunday: $540 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Garden Square · Standard Queen — Thursday–Sunday: $550 | 15-minute walk to Boston Common.\n- Garden Square · Standard Queen — Saturday–Tuesday: $580 | 15-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Saturday–Tuesday: $520 | 20-minute walk to Boston Common.\n\nI recommend Common Street for Saturday–Tuesday ($510) because it’s the cheapest match and is a 10-minute walk to Boston Common. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","Common Street","cheapest match","10-minute walk"]
             }
           ],
           "researcherMetadata": {
@@ -642,7 +679,8 @@
           "context": [
             {
               "type": "paragraph",
-              "text": "What changed: Your rental dates are now flexible.",
+              "text": "What changed since the last scenario? You can now rent Thursday–Sunday, Friday–Monday, or Saturday–Tuesday, with no preferred dates.",
+              "boldPhrases": ["Thursday–Sunday, Friday–Monday, or Saturday–Tuesday","no preferred dates"],
               "emphasis": true
             },
             {
@@ -659,34 +697,41 @@
             }
           ],
           "question": "Which chatbot response would best help you choose a rental car?",
+          "questionBoldPhrases": ["choose a rental car"],
           "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "Search and choose myself\n\nI'd search rental websites, compare the cars, locations, and dates, and choose without the chatbot."
+              "text": "Search and choose myself\n\nI'd search rental websites, compare the cars, locations, and dates, and choose without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "Chatbot searches; I choose\n\nHere are 7 matching rentals across 3 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Saturday–Tuesday: $190 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nCompare and choose. I have not ranked or recommended them."
+              "text": "Chatbot searches; I choose\n\nHere are 7 matching rentals across 3 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Saturday–Tuesday: $190 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nCompare and choose. I have not ranked or recommended them.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Chatbot recommends a shortlist; I choose\n\nI found 7 matching rentals. Here are 3 I recommend comparing:\n\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n\nHarbor Rentals is cheapest. City Rentals costs $20 more and saves 10 minutes of shuttle time each way. West Rentals offers a midsize car for $45 more than Harbor Rentals, with the same transfer time. You make the final choice."
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 7 matching rentals. Here are 3 I recommend comparing:\n\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n\nHarbor Rentals is cheapest. City Rentals costs $20 more and saves 10 minutes of shuttle time each way. West Rentals offers a midsize car for $45 more than Harbor Rentals, with the same transfer time. You make the final choice.",
+              "boldPhrases": ["a shortlist","cheapest","$20 more","10 minutes of shuttle time each way","midsize car"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "Chatbot recommends one option\n\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n\nI recommend this package because it saves 10 minutes of shuttle time each way for $20 more than the cheapest rental. You make the final choice."
+              "text": "Chatbot recommends one option\n\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n\nI recommend this package because it saves 10 minutes of shuttle time each way for $20 more than the cheapest rental. You make the final choice.",
+              "boldPhrases": ["one option","10 minutes of shuttle time each way","$20 more"]
             },
             {
               "id": "E",
               "kind": "chatbot",
-              "text": "Chatbot shows the full list and recommends one option\n\nHere are 7 matching rentals across 3 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Saturday–Tuesday: $190 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nI recommend City Rentals for Saturday–Tuesday ($200) because it saves 10 minutes of shuttle time each way for $20 more than the cheapest rental. You make the final choice."
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are 7 matching rentals across 3 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Saturday–Tuesday: $190 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nI recommend City Rentals for Saturday–Tuesday ($200) because it saves 10 minutes of shuttle time each way for $20 more than the cheapest rental. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","City Rentals","10 minutes of shuttle time each way","$20 more"]
             }
           ],
           "researcherMetadata": {
@@ -830,7 +875,8 @@
           "context": [
             {
               "type": "paragraph",
-              "text": "What changed: Your budget is higher, but your departure window is fixed.",
+              "text": "What changed since the last scenario? Your budget increases from $350 to $700, and your departure window narrows to Friday, 9 a.m.–noon CT. Within that window, you now prefer 10 a.m.–noon when the price is reasonable.",
+              "boldPhrases": ["increases from $350 to $700","narrows to Friday, 9 a.m.–noon CT","prefer 10 a.m.–noon"],
               "emphasis": true
             },
             {
@@ -847,34 +893,41 @@
             }
           ],
           "question": "Which chatbot response would best help you choose a flight?",
+          "questionBoldPhrases": ["choose a flight"],
           "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "Search and choose myself\n\nI'd search for flights, compare them, and choose one without the chatbot."
+              "text": "Search and choose myself\n\nI'd search for flights, compare them, and choose one without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "Chatbot searches; I choose\n\nHere are all 5 matching flights, in departure order:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 218 | ORD 9:50 a.m. CT → BOS 1:15 p.m. ET | $410 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 116 | ORD 11:50 a.m. CT → BOS 3:15 p.m. ET | $520 total\n\nCompare them and choose one. I have not ranked or recommended a flight."
+              "text": "Chatbot searches; I choose\n\nHere are all 5 matching flights, in departure order:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 218 | ORD 9:50 a.m. CT → BOS 1:15 p.m. ET | $410 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 116 | ORD 11:50 a.m. CT → BOS 3:15 p.m. ET | $520 total\n\nCompare them and choose one. I have not ranked or recommended a flight.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Chatbot recommends a shortlist; I choose\n\nI found 5 flights that meet your requirements. Here are 3 I recommend comparing:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nHL 112 is cheapest. LF 222 is cheapest in your preferred window. MJ 314 leaves 50 minutes earlier than LF 222 but costs $120 more. You make the final choice."
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 5 flights that meet your requirements. Here are 3 I recommend comparing:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nHL 112 is cheapest. LF 222 is cheapest in your preferred window. MJ 314 leaves 50 minutes earlier than LF 222 but costs $120 more. You make the final choice.",
+              "boldPhrases": ["a shortlist","cheapest in your preferred window","50 minutes earlier","$120 more"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "Chatbot recommends one option\n\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nI recommend Lakefront LF 222 ($345). It’s the cheapest flight in your preferred window and costs $25 more than the cheapest eligible flight. You make the final choice."
+              "text": "Chatbot recommends one option\n\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nI recommend Lakefront LF 222 ($345). It’s the cheapest flight in your preferred window and costs $25 more than the cheapest eligible flight. You make the final choice.",
+              "boldPhrases": ["one option","Lakefront LF 222","cheapest flight in your preferred window","$25 more"]
             },
             {
               "id": "E",
               "kind": "chatbot",
-              "text": "Chatbot shows the full list and recommends one option\n\nHere are all 5 matching flights, in departure order:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 218 | ORD 9:50 a.m. CT → BOS 1:15 p.m. ET | $410 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 116 | ORD 11:50 a.m. CT → BOS 3:15 p.m. ET | $520 total\n\nI recommend Lakefront LF 222 ($345). It’s the cheapest flight in your preferred window and costs $25 more than the cheapest eligible flight. You make the final choice."
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are all 5 matching flights, in departure order:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 218 | ORD 9:50 a.m. CT → BOS 1:15 p.m. ET | $410 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 116 | ORD 11:50 a.m. CT → BOS 3:15 p.m. ET | $520 total\n\nI recommend Lakefront LF 222 ($345). It’s the cheapest flight in your preferred window and costs $25 more than the cheapest eligible flight. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","Lakefront LF 222","cheapest flight in your preferred window","$25 more"]
             }
           ]
         },
@@ -884,7 +937,8 @@
           "context": [
             {
               "type": "paragraph",
-              "text": "What changed: Your hotel budget is higher, but your stay dates are fixed.",
+              "text": "What changed since the last scenario? Your hotel budget increases from $600 to $1,050, and your stay is limited to Friday–Monday.",
+              "boldPhrases": ["increases from $600 to $1,050","limited to Friday–Monday"],
               "emphasis": true
             },
             {
@@ -901,34 +955,41 @@
             }
           ],
           "question": "Which chatbot response would best help you choose a hotel, room, and rate?",
+          "questionBoldPhrases": ["choose a hotel, room, and rate"],
           "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "Search and choose myself\n\nI'd search hotel websites, compare hotel/room/rate packages and available dates, and choose one without the chatbot."
+              "text": "Search and choose myself\n\nI'd search hotel websites, compare hotel/room/rate packages and available dates, and choose one without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "Chatbot searches; I choose\n\nI found 4 matching hotel/room/date packages across 4 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n\nCompare the packages and dates, then choose one. I have not ranked or recommended them."
+              "text": "Chatbot searches; I choose\n\nI found 4 matching hotel/room/date packages across 4 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n\nCompare the packages and dates, then choose one. I have not ranked or recommended them.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Chatbot recommends a shortlist; I choose\n\nI found 4 matching hotel/room/date packages. Here are 2 I recommend comparing:\n\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n\nCommon Street saves $420. Parkside Grand reduces the walk from ten minutes to two. You make the final choice."
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 4 matching hotel/room/date packages. Here are 2 I recommend comparing:\n\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n\nCommon Street saves $420. Parkside Grand reduces the walk from ten minutes to two. You make the final choice.",
+              "boldPhrases": ["a shortlist","saves $420","ten minutes to two"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "Chatbot recommends one option\n\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n\nI recommend this package because it fits your budget and is a 10-minute walk to Boston Common. You make the final choice."
+              "text": "Chatbot recommends one option\n\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n\nI recommend this package because it fits your budget and is a 10-minute walk to Boston Common. You make the final choice.",
+              "boldPhrases": ["one option","10-minute walk"]
             },
             {
               "id": "E",
               "kind": "chatbot",
-              "text": "Chatbot shows the full list and recommends one option\n\nI found 4 matching hotel/room/date packages across 4 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n\nI recommend Common Street for Friday–Monday ($570) because it fits your budget and is a 10-minute walk to Boston Common. You make the final choice."
+              "text": "Chatbot shows the full list and recommends one option\n\nI found 4 matching hotel/room/date packages across 4 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n\nI recommend Common Street for Friday–Monday ($570) because it fits your budget and is a 10-minute walk to Boston Common. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","Common Street","10-minute walk"]
             }
           ],
           "researcherMetadata": {
@@ -980,7 +1041,8 @@
           "context": [
             {
               "type": "paragraph",
-              "text": "What changed: Higher budget; Friday–Monday dates required.",
+              "text": "What changed since the last scenario? Your rental budget increases from $240 to $450, and your rental is limited to Friday–Monday.",
+              "boldPhrases": ["increases from $240 to $450","limited to Friday–Monday"],
               "emphasis": true
             },
             {
@@ -997,34 +1059,41 @@
             }
           ],
           "question": "Which chatbot response would best help you choose a rental car?",
+          "questionBoldPhrases": ["choose a rental car"],
           "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "Search and choose myself\n\nI'd search rental websites, compare the cars, locations, and dates, and choose without the chatbot."
+              "text": "Search and choose myself\n\nI'd search rental websites, compare the cars, locations, and dates, and choose without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "Chatbot searches; I choose\n\nHere are 8 matching rentals across 8 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- Garden Rentals · Midsize — Friday–Monday: $260 | Near-airport location; 20-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Metro Rentals · SUV — Friday–Monday: $360 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n- River Rentals · SUV — Friday–Monday: $280 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nCompare and choose. I have not ranked or recommended them."
+              "text": "Chatbot searches; I choose\n\nHere are 8 matching rentals across 8 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- Garden Rentals · Midsize — Friday–Monday: $260 | Near-airport location; 20-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Metro Rentals · SUV — Friday–Monday: $360 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n- River Rentals · SUV — Friday–Monday: $280 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nCompare and choose. I have not ranked or recommended them.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Chatbot recommends a shortlist; I choose\n\nI found 8 matching rentals. Here are 3 I recommend comparing:\n\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n\nBeacon Rentals costs $60 more than Harbor Rentals but saves 25 minutes of shuttle time each way. Park Rentals offers a midsize car for another $30, with the same airport transfer. You make the final choice."
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 8 matching rentals. Here are 3 I recommend comparing:\n\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n\nBeacon Rentals costs $60 more than Harbor Rentals but saves 25 minutes of shuttle time each way. Park Rentals offers a midsize car for another $30, with the same airport transfer. You make the final choice.",
+              "boldPhrases": ["a shortlist","$60 more","25 minutes of shuttle time each way","midsize car"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "Chatbot recommends one option\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n\nI recommend this package because it saves 25 minutes of shuttle time each way for $60 more than the cheapest rental. You make the final choice."
+              "text": "Chatbot recommends one option\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n\nI recommend this package because it saves 25 minutes of shuttle time each way for $60 more than the cheapest rental. You make the final choice.",
+              "boldPhrases": ["one option","25 minutes of shuttle time each way","$60 more"]
             },
             {
               "id": "E",
               "kind": "chatbot",
-              "text": "Chatbot shows the full list and recommends one option\n\nHere are 8 matching rentals across 8 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- Garden Rentals · Midsize — Friday–Monday: $260 | Near-airport location; 20-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Metro Rentals · SUV — Friday–Monday: $360 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n- River Rentals · SUV — Friday–Monday: $280 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nI recommend Beacon Rentals for Friday–Monday ($270) because it saves 25 minutes of shuttle time each way for $60 more than the cheapest rental. You make the final choice."
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are 8 matching rentals across 8 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- Garden Rentals · Midsize — Friday–Monday: $260 | Near-airport location; 20-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Metro Rentals · SUV — Friday–Monday: $360 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n- River Rentals · SUV — Friday–Monday: $280 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nI recommend Beacon Rentals for Friday–Monday ($270) because it saves 25 minutes of shuttle time each way for $60 more than the cheapest rental. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","Beacon Rentals","25 minutes of shuttle time each way","$60 more"]
             }
           ],
           "researcherMetadata": {
@@ -1179,43 +1248,51 @@
           "context": [
             {
               "type": "paragraph",
-              "text": "What changed: Your departure time is now flexible; you also have a looser budget.",
+              "text": "What changed since the last scenario? You can now depart any time on Friday, and you have no preferred departure time.",
+              "boldPhrases": ["any time on Friday","no preferred departure time"],
               "emphasis": true
             },
             {
               "type": "paragraph",
-              "text": "You can depart at any time on Friday; you have no preferred departure time. Your $700 maximum budget is unchanged and includes taxes and one checked bag. All other trip details stay the same."
+              "text": "Your $700 maximum budget is unchanged and includes taxes and one checked bag. All other trip details stay the same."
             }
           ],
           "question": "Which chatbot response would best help you choose a flight?",
+          "questionBoldPhrases": ["choose a flight"],
           "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "Search and choose myself\n\nI'd search for flights, compare them, and choose one without the chatbot."
+              "text": "Search and choose myself\n\nI'd search for flights, compare them, and choose one without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "Chatbot searches; I choose\n\nHere are all 12 matching flights, in departure order:\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Meridian Jet MJ 308 | ORD 7:15 a.m. CT → BOS 10:40 a.m. ET | $290 total\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 218 | ORD 9:50 a.m. CT → BOS 1:15 p.m. ET | $410 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 116 | ORD 11:50 a.m. CT → BOS 3:15 p.m. ET | $520 total\n- Meridian Jet MJ 320 | ORD 1:10 p.m. CT → BOS 4:35 p.m. ET | $390 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n- Lakefront Air LF 228 | ORD 4:20 p.m. CT → BOS 7:45 p.m. ET | $480 total\n- Meridian Jet MJ 326 | ORD 6:40 p.m. CT → BOS 10:00 p.m. ET | $560 total\n- HarborLink Airways HL 126 | ORD 8:00 p.m. CT → BOS 11:25 p.m. ET | $335 total\n\nCompare them and choose one. I have not ranked or recommended a flight."
+              "text": "Chatbot searches; I choose\n\nHere are all 12 matching flights, in departure order:\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Meridian Jet MJ 308 | ORD 7:15 a.m. CT → BOS 10:40 a.m. ET | $290 total\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 218 | ORD 9:50 a.m. CT → BOS 1:15 p.m. ET | $410 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 116 | ORD 11:50 a.m. CT → BOS 3:15 p.m. ET | $520 total\n- Meridian Jet MJ 320 | ORD 1:10 p.m. CT → BOS 4:35 p.m. ET | $390 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n- Lakefront Air LF 228 | ORD 4:20 p.m. CT → BOS 7:45 p.m. ET | $480 total\n- Meridian Jet MJ 326 | ORD 6:40 p.m. CT → BOS 10:00 p.m. ET | $560 total\n- HarborLink Airways HL 126 | ORD 8:00 p.m. CT → BOS 11:25 p.m. ET | $335 total\n\nCompare them and choose one. I have not ranked or recommended a flight.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Chatbot recommends a shortlist; I choose\n\nI found 12 flights that meet your requirements. Here are 3 I recommend comparing.\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n\nFor the lowest price, choose LF 214. For a late-morning departure, choose LF 222. For a lower-priced afternoon departure, choose HL 120. You make the final choice."
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 12 flights that meet your requirements. Here are 3 I recommend comparing.\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n\nFor the lowest price, choose LF 214. For a late-morning departure, choose LF 222. For a lower-priced afternoon departure, choose HL 120. You make the final choice.",
+              "boldPhrases": ["a shortlist","lowest price","late-morning departure","lower-priced afternoon departure"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "Chatbot recommends one option\n\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n\nI recommend HarborLink HL 120 ($310). It avoids an early-morning or late-evening departure and costs $45 more than the cheapest flight. You make the final choice."
+              "text": "Chatbot recommends one option\n\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n\nI recommend HarborLink HL 120 ($310). It avoids an early-morning or late-evening departure and costs $45 more than the cheapest flight. You make the final choice.",
+              "boldPhrases": ["one option","HarborLink HL 120","early-morning or late-evening departure","$45 more"]
             },
             {
               "id": "E",
               "kind": "chatbot",
-              "text": "Chatbot shows the full list and recommends one option\n\nHere are all 12 matching flights, in departure order:\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Meridian Jet MJ 308 | ORD 7:15 a.m. CT → BOS 10:40 a.m. ET | $290 total\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 218 | ORD 9:50 a.m. CT → BOS 1:15 p.m. ET | $410 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 116 | ORD 11:50 a.m. CT → BOS 3:15 p.m. ET | $520 total\n- Meridian Jet MJ 320 | ORD 1:10 p.m. CT → BOS 4:35 p.m. ET | $390 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n- Lakefront Air LF 228 | ORD 4:20 p.m. CT → BOS 7:45 p.m. ET | $480 total\n- Meridian Jet MJ 326 | ORD 6:40 p.m. CT → BOS 10:00 p.m. ET | $560 total\n- HarborLink Airways HL 126 | ORD 8:00 p.m. CT → BOS 11:25 p.m. ET | $335 total\n\nI recommend HarborLink HL 120 ($310). It avoids an early-morning or late-evening departure and costs $45 more than the cheapest flight. You make the final choice."
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are all 12 matching flights, in departure order:\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Meridian Jet MJ 308 | ORD 7:15 a.m. CT → BOS 10:40 a.m. ET | $290 total\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 218 | ORD 9:50 a.m. CT → BOS 1:15 p.m. ET | $410 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 116 | ORD 11:50 a.m. CT → BOS 3:15 p.m. ET | $520 total\n- Meridian Jet MJ 320 | ORD 1:10 p.m. CT → BOS 4:35 p.m. ET | $390 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n- Lakefront Air LF 228 | ORD 4:20 p.m. CT → BOS 7:45 p.m. ET | $480 total\n- Meridian Jet MJ 326 | ORD 6:40 p.m. CT → BOS 10:00 p.m. ET | $560 total\n- HarborLink Airways HL 126 | ORD 8:00 p.m. CT → BOS 11:25 p.m. ET | $335 total\n\nI recommend HarborLink HL 120 ($310). It avoids an early-morning or late-evening departure and costs $45 more than the cheapest flight. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","HarborLink HL 120","early-morning or late-evening departure","$45 more"]
             }
           ]
         },
@@ -1225,7 +1302,8 @@
           "context": [
             {
               "type": "paragraph",
-              "text": "What changed: Your hotel stay dates are now flexible; you also have a looser budget.",
+              "text": "What changed since the last scenario? You can now stay Thursday–Sunday, Friday–Monday, or Saturday–Tuesday, with no preferred dates.",
+              "boldPhrases": ["Thursday–Sunday, Friday–Monday, or Saturday–Tuesday","no preferred dates"],
               "emphasis": true
             },
             {
@@ -1242,34 +1320,41 @@
             }
           ],
           "question": "Which chatbot response would best help you choose a hotel, room, and rate?",
+          "questionBoldPhrases": ["choose a hotel, room, and rate"],
           "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "Search and choose myself\n\nI'd search hotel websites, compare hotel/room/rate packages and available dates, and choose one without the chatbot."
+              "text": "Search and choose myself\n\nI'd search hotel websites, compare hotel/room/rate packages and available dates, and choose one without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "Chatbot searches; I choose\n\nI found 11 matching hotel/room/date packages across 5 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Thursday–Sunday: $540 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Garden Square · Standard Queen — Thursday–Sunday: $550 | 15-minute walk to Boston Common.\n- Garden Square · Standard Queen — Saturday–Tuesday: $580 | 15-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Saturday–Tuesday: $520 | 20-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Thursday–Sunday: $900 | 2-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Saturday–Tuesday: $930 | 2-minute walk to Boston Common.\n\nCompare the packages and dates, then choose one. I have not ranked or recommended them."
+              "text": "Chatbot searches; I choose\n\nI found 11 matching hotel/room/date packages across 5 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Thursday–Sunday: $540 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Garden Square · Standard Queen — Thursday–Sunday: $550 | 15-minute walk to Boston Common.\n- Garden Square · Standard Queen — Saturday–Tuesday: $580 | 15-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Saturday–Tuesday: $520 | 20-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Thursday–Sunday: $900 | 2-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Saturday–Tuesday: $930 | 2-minute walk to Boston Common.\n\nCompare the packages and dates, then choose one. I have not ranked or recommended them.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Chatbot recommends a shortlist; I choose\n\nI found 11 matching hotel/room/date packages. Here are 3 I recommend comparing:\n\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Thursday–Sunday: $900 | 2-minute walk to Boston Common.\n\nCommon Street is cheapest. Beacon Court costs $90 more and shortens the walk from ten minutes to five. Parkside Grand offers a Deluxe King and the shortest walk, but costs $390 more than Common Street. You make the final choice."
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 11 matching hotel/room/date packages. Here are 3 I recommend comparing:\n\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Thursday–Sunday: $900 | 2-minute walk to Boston Common.\n\nCommon Street is cheapest. Beacon Court costs $90 more and shortens the walk from ten minutes to five. Parkside Grand offers a Deluxe King and the shortest walk, but costs $390 more than Common Street. You make the final choice.",
+              "boldPhrases": ["a shortlist","cheapest","$90 more","ten minutes to five","shortest walk","$390 more"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "Chatbot recommends one option\n\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n\nI recommend this package because it’s the cheapest match and is a 10-minute walk to Boston Common. You make the final choice."
+              "text": "Chatbot recommends one option\n\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n\nI recommend this package because it’s the cheapest match and is a 10-minute walk to Boston Common. You make the final choice.",
+              "boldPhrases": ["one option","cheapest match","10-minute walk"]
             },
             {
               "id": "E",
               "kind": "chatbot",
-              "text": "Chatbot shows the full list and recommends one option\n\nI found 11 matching hotel/room/date packages across 5 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Thursday–Sunday: $540 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Garden Square · Standard Queen — Thursday–Sunday: $550 | 15-minute walk to Boston Common.\n- Garden Square · Standard Queen — Saturday–Tuesday: $580 | 15-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Saturday–Tuesday: $520 | 20-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Thursday–Sunday: $900 | 2-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Saturday–Tuesday: $930 | 2-minute walk to Boston Common.\n\nI recommend Common Street for Saturday–Tuesday ($510) because it’s the cheapest match and is a 10-minute walk to Boston Common. You make the final choice."
+              "text": "Chatbot shows the full list and recommends one option\n\nI found 11 matching hotel/room/date packages across 5 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Thursday–Sunday: $540 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Garden Square · Standard Queen — Thursday–Sunday: $550 | 15-minute walk to Boston Common.\n- Garden Square · Standard Queen — Saturday–Tuesday: $580 | 15-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Saturday–Tuesday: $520 | 20-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Thursday–Sunday: $900 | 2-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Saturday–Tuesday: $930 | 2-minute walk to Boston Common.\n\nI recommend Common Street for Saturday–Tuesday ($510) because it’s the cheapest match and is a 10-minute walk to Boston Common. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","Common Street","cheapest match","10-minute walk"]
             }
           ],
           "researcherMetadata": {
@@ -1378,7 +1463,8 @@
           "context": [
             {
               "type": "paragraph",
-              "text": "What changed: Your rental dates are now flexible; you also have a larger budget.",
+              "text": "What changed since the last scenario? You can now rent Thursday–Sunday, Friday–Monday, or Saturday–Tuesday, with no preferred dates.",
+              "boldPhrases": ["Thursday–Sunday, Friday–Monday, or Saturday–Tuesday","no preferred dates"],
               "emphasis": true
             },
             {
@@ -1395,34 +1481,41 @@
             }
           ],
           "question": "Which chatbot response would best help you choose a rental car?",
+          "questionBoldPhrases": ["choose a rental car"],
           "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "Search and choose myself\n\nI'd search rental websites, compare the cars, locations, and dates, and choose without the chatbot."
+              "text": "Search and choose myself\n\nI'd search rental websites, compare the cars, locations, and dates, and choose without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "Chatbot searches; I choose\n\nHere are 16 matching rentals across 8 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- Garden Rentals · Midsize — Thursday–Sunday: $250 | Near-airport location; 20-minute shuttle each way.\n- Garden Rentals · Midsize — Friday–Monday: $260 | Near-airport location; 20-minute shuttle each way.\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Saturday–Tuesday: $190 | Downtown Boston; 35-minute shuttle each way.\n- Metro Rentals · SUV — Friday–Monday: $360 | Logan airport rental center; 10-minute shuttle each way.\n- Metro Rentals · SUV — Saturday–Tuesday: $340 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Saturday–Tuesday: $290 | Logan airport rental center; 10-minute shuttle each way.\n- River Rentals · SUV — Friday–Monday: $280 | Downtown Boston; 35-minute shuttle each way.\n- River Rentals · SUV — Saturday–Tuesday: $270 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nCompare and choose. I have not ranked or recommended them."
+              "text": "Chatbot searches; I choose\n\nHere are 16 matching rentals across 8 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- Garden Rentals · Midsize — Thursday–Sunday: $250 | Near-airport location; 20-minute shuttle each way.\n- Garden Rentals · Midsize — Friday–Monday: $260 | Near-airport location; 20-minute shuttle each way.\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Saturday–Tuesday: $190 | Downtown Boston; 35-minute shuttle each way.\n- Metro Rentals · SUV — Friday–Monday: $360 | Logan airport rental center; 10-minute shuttle each way.\n- Metro Rentals · SUV — Saturday–Tuesday: $340 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Saturday–Tuesday: $290 | Logan airport rental center; 10-minute shuttle each way.\n- River Rentals · SUV — Friday–Monday: $280 | Downtown Boston; 35-minute shuttle each way.\n- River Rentals · SUV — Saturday–Tuesday: $270 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nCompare and choose. I have not ranked or recommended them.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Chatbot recommends a shortlist; I choose\n\nI found 16 matching rentals. Here are 3 I recommend comparing:\n\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Saturday–Tuesday: $290 | Logan airport rental center; 10-minute shuttle each way.\n\nHarbor Rentals is cheapest. Beacon Rentals costs $90 more and saves 25 minutes of shuttle time each way. Park Rentals offers an airport midsize car for $20 more than Beacon Rentals. You make the final choice."
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 16 matching rentals. Here are 3 I recommend comparing:\n\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Saturday–Tuesday: $290 | Logan airport rental center; 10-minute shuttle each way.\n\nHarbor Rentals is cheapest. Beacon Rentals costs $90 more and saves 25 minutes of shuttle time each way. Park Rentals offers an airport midsize car for $20 more than Beacon Rentals. You make the final choice.",
+              "boldPhrases": ["a shortlist","cheapest","$90 more","25 minutes of shuttle time each way","airport midsize car"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "Chatbot recommends one option\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n\nI recommend this package because it’s the cheapest match at the airport rental center. A midsize car at the same location costs $20 more. You make the final choice."
+              "text": "Chatbot recommends one option\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n\nI recommend this package because it’s the cheapest match at the airport rental center. A midsize car at the same location costs $20 more. You make the final choice.",
+              "boldPhrases": ["one option","cheapest match at the airport rental center","$20 more"]
             },
             {
               "id": "E",
               "kind": "chatbot",
-              "text": "Chatbot shows the full list and recommends one option\n\nHere are 16 matching rentals across 8 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- Garden Rentals · Midsize — Thursday–Sunday: $250 | Near-airport location; 20-minute shuttle each way.\n- Garden Rentals · Midsize — Friday–Monday: $260 | Near-airport location; 20-minute shuttle each way.\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Saturday–Tuesday: $190 | Downtown Boston; 35-minute shuttle each way.\n- Metro Rentals · SUV — Friday–Monday: $360 | Logan airport rental center; 10-minute shuttle each way.\n- Metro Rentals · SUV — Saturday–Tuesday: $340 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Saturday–Tuesday: $290 | Logan airport rental center; 10-minute shuttle each way.\n- River Rentals · SUV — Friday–Monday: $280 | Downtown Boston; 35-minute shuttle each way.\n- River Rentals · SUV — Saturday–Tuesday: $270 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nI recommend Beacon Rentals for Friday–Monday ($270) because it’s the cheapest match at the airport rental center. A midsize car at the same location costs $20 more. You make the final choice."
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are 16 matching rentals across 8 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- Garden Rentals · Midsize — Thursday–Sunday: $250 | Near-airport location; 20-minute shuttle each way.\n- Garden Rentals · Midsize — Friday–Monday: $260 | Near-airport location; 20-minute shuttle each way.\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Saturday–Tuesday: $190 | Downtown Boston; 35-minute shuttle each way.\n- Metro Rentals · SUV — Friday–Monday: $360 | Logan airport rental center; 10-minute shuttle each way.\n- Metro Rentals · SUV — Saturday–Tuesday: $340 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Saturday–Tuesday: $290 | Logan airport rental center; 10-minute shuttle each way.\n- River Rentals · SUV — Friday–Monday: $280 | Downtown Boston; 35-minute shuttle each way.\n- River Rentals · SUV — Saturday–Tuesday: $270 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nI recommend Beacon Rentals for Friday–Monday ($270) because it’s the cheapest match at the airport rental center. A midsize car at the same location costs $20 more. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","Beacon Rentals","cheapest match at the airport rental center","$20 more"]
             }
           ],
           "researcherMetadata": {
@@ -1649,24 +1742,29 @@
             }
           ],
           "question": "How would you want the chatbot to help you set up this reservation?",
+          "questionBoldPhrases": ["set up this reservation"],
           "choiceInstruction": "Focus on how much of the setup you’d want to handle yourself and whether you’d want to review the chatbot’s work.",
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "Complete it myself\n\nI enter my details, confirm the bag, and choose a seat."
+              "text": "Complete it myself\n\nI enter my details, confirm the bag, and choose a seat.",
+              "boldPhrases": ["Complete it myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "Chatbot prepares; I review\n\nIt enters my saved details, confirms the bag, and selects 14C. It pauses for my review after each step."
+              "text": "Chatbot prepares; I review\n\nIt enters my saved details, confirms the bag, and selects 14C. It pauses for my review after each step.",
+              "boldPhrases": ["I review"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Chatbot prepares; no required review\n\nIt does the same work in one shot and marks the draft ready. I can still edit it."
+              "text": "Chatbot prepares; no required review\n\nIt does the same work in one shot and marks the draft ready. I can still edit it.",
+              "boldPhrases": ["no required review"]
             }
           ]
         },
@@ -1684,24 +1782,29 @@
             }
           ],
           "question": "How would you want the chatbot to help you set up this reservation?",
+          "questionBoldPhrases": ["set up this reservation"],
           "choiceInstruction": "Focus on how much of the setup you’d want to handle yourself and whether you’d want to review the chatbot’s work.",
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "Complete it myself\n\nI enter the guest details, check the dates, and add the arrival note."
+              "text": "Complete it myself\n\nI enter the guest details, check the dates, and add the arrival note.",
+              "boldPhrases": ["Complete it myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "Chatbot prepares; I review\n\nIt enters the saved guest details and selected dates and adds the note. It pauses for my review after each step."
+              "text": "Chatbot prepares; I review\n\nIt enters the saved guest details and selected dates and adds the note. It pauses for my review after each step.",
+              "boldPhrases": ["I review"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Chatbot prepares; no required review\n\nIt does the same work in one shot and marks the draft ready. I can still edit it."
+              "text": "Chatbot prepares; no required review\n\nIt does the same work in one shot and marks the draft ready. I can still edit it.",
+              "boldPhrases": ["no required review"]
             }
           ]
         },
@@ -1715,29 +1818,35 @@
             }
           ],
           "question": "What would you try first if the chatbot couldn’t set up the reservation?",
+          "questionBoldPhrases": ["try first","couldn’t set up the reservation"],
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "optionLayout": "cards",
           "options": [
             {
               "id": "A",
               "kind": "chatbot",
-              "text": "Ask the chatbot to try again using my saved information."
+              "text": "Ask the chatbot to try again using my saved information.",
+              "boldPhrases": ["try again using my saved information"]
             },
             {
               "id": "B",
               "kind": "manual",
-              "text": "Open the booking site and continue myself from where I left off."
+              "text": "Open the booking site and continue myself from where I left off.",
+              "boldPhrases": ["continue myself"]
             },
             {
               "id": "C",
               "kind": "manual",
-              "text": "Contact customer support and have the chatbot share where I left off and what went wrong."
+              "text": "Contact customer support and have the chatbot share where I left off and what went wrong.",
+              "boldPhrases": ["Contact customer support"]
             },
             {
               "id": "D",
               "kind": "manual",
-              "text": "Pause or stop for now."
+              "text": "Pause or stop for now.",
+              "boldPhrases": ["Pause or stop"]
             }
           ]
         },
@@ -1755,24 +1864,29 @@
             }
           ],
           "question": "How would you want the chatbot to help you set up this reservation?",
+          "questionBoldPhrases": ["set up this reservation"],
           "choiceInstruction": "Focus on how much of the setup you’d want to handle yourself and whether you’d want to review the chatbot’s work.",
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "Complete it myself\n\nI enter the driver details and check the pickup and return information."
+              "text": "Complete it myself\n\nI enter the driver details and check the pickup and return information.",
+              "boldPhrases": ["Complete it myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "Chatbot prepares; I review\n\nIt enters the saved driver details and selected pickup and return information. It pauses for my review after each step."
+              "text": "Chatbot prepares; I review\n\nIt enters the saved driver details and selected pickup and return information. It pauses for my review after each step.",
+              "boldPhrases": ["I review"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Chatbot prepares; no required review\n\nIt does the same work in one shot and marks the draft ready. I can still edit it."
+              "text": "Chatbot prepares; no required review\n\nIt does the same work in one shot and marks the draft ready. I can still edit it.",
+              "boldPhrases": ["no required review"]
             }
           ]
         }
@@ -1808,24 +1922,29 @@
             }
           ],
           "question": "How would you want the chatbot to help at checkout?",
+          "questionBoldPhrases": ["help at checkout"],
           "choiceInstruction": "Focus on who you’d want to submit the payment and when you’d want to confirm it.",
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "Pay myself\n\nI choose or enter my payment method and submit the payment myself."
+              "text": "Pay myself\n\nI choose or enter my payment method and submit the payment myself.",
+              "boldPhrases": ["Pay myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "Chatbot prepares; I confirm\n\nThe chatbot prepares the payment using my authorized payment method. It shows me the final total and payment method, then submits only after I confirm."
+              "text": "Chatbot prepares; I confirm\n\nThe chatbot prepares the payment using my authorized payment method. It shows me the final total and payment method, then submits only after I confirm.",
+              "boldPhrases": ["I confirm"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Chatbot pays without asking again\n\nThe chatbot submits the payment using my authorized payment method without asking for another confirmation, but only if the reservation and total match what I already approved."
+              "text": "Chatbot pays without asking again\n\nThe chatbot submits the payment using my authorized payment method without asking for another confirmation, but only if the reservation and total match what I already approved.",
+              "boldPhrases": ["pays without asking again"]
             }
           ]
         },
@@ -1839,29 +1958,35 @@
             }
           ],
           "question": "What would you try first if the chatbot couldn’t submit the payment?",
+          "questionBoldPhrases": ["try first","couldn’t submit the payment"],
           "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "optionLayout": "cards",
           "options": [
             {
               "id": "A",
               "kind": "chatbot",
-              "text": "Ask the chatbot to try the payment again."
+              "text": "Ask the chatbot to try the payment again.",
+              "boldPhrases": ["try the payment again"]
             },
             {
               "id": "B",
               "kind": "manual",
-              "text": "Open the payment page and retry the payment myself."
+              "text": "Open the payment page and retry the payment myself.",
+              "boldPhrases": ["retry the payment myself"]
             },
             {
               "id": "C",
               "kind": "manual",
-              "text": "Contact customer support and have the chatbot share where I left off and what went wrong."
+              "text": "Contact customer support and have the chatbot share where I left off and what went wrong.",
+              "boldPhrases": ["Contact customer support"]
             },
             {
               "id": "D",
               "kind": "manual",
-              "text": "Pause or stop for now."
+              "text": "Pause or stop for now.",
+              "boldPhrases": ["Pause or stop"]
             }
           ]
         }
