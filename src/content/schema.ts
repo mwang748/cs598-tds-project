@@ -2,25 +2,34 @@ import { z } from 'zod';
 
 const text = z.string().refine(value => value.trim().length > 0, 'Required text cannot be blank');
 const id = text.refine(value => value.trim() === value, 'IDs cannot start or end with whitespace');
+const boldPhrases = z.array(text).optional();
 
 export const blockSchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('paragraph'), text }).strict(),
+  z.object({ type: z.literal('paragraph'), text, emphasis: z.boolean().optional(), boldPhrases }).strict(),
   z.object({ type: z.literal('bullet-list'), items: z.array(text).min(1, 'Add at least one list item') }).strict(),
   z.object({ type: z.literal('table'), columns: z.array(text).min(1), rows: z.array(z.array(z.string())).min(1) }).strict(),
 ]);
 
-const optionSchema = z.object({ id, kind: z.enum(['manual', 'chatbot']), text }).strict();
+const briefSchema = z.object({ title: text, blocks: z.array(blockSchema).min(1) }).strict();
+
+const optionSchema = z.object({ id, kind: z.enum(['manual', 'chatbot']), text, boldPhrases }).strict();
 const checkpointSchema = z.object({
   id, title: text,
   context: z.array(blockSchema).optional(),
   taskInstruction: text.optional(),
   travelerMessage: text.optional(),
   question: text,
+  questionBoldPhrases: boldPhrases,
+  choiceInstruction: text.optional(),
   followUp: text.optional(),
+  followUpBoldPhrases: boldPhrases,
   responseType: z.literal('single-choice'),
+  optionLayout: z.literal('cards').optional(),
+  optionAvatar: z.literal('human').optional(),
   options: z.array(optionSchema).min(1, 'Add at least one response option'),
   researcherMetadata: z.record(z.unknown()).optional(),
-}).strict();
+}).strict().transform(({ optionAvatar, ...checkpoint }) =>
+  optionAvatar === 'human' ? { ...checkpoint, optionLayout: 'cards' as const } : checkpoint);
 
 const scenarioSchema = z.object({
   id, title: text,
@@ -36,8 +45,17 @@ export const studySchema = z.object({
   contentVersion: text,
   title: text,
   stimulusLabel: text.optional(),
-  instructions: z.array(text).min(1, 'Add at least one instruction'),
-  settings: z.object({ allowBackNavigation: z.boolean() }).strict(),
+  openingBrief: briefSchema.optional(),
+  taskBriefs: z.record(id, briefSchema).optional(),
+  instructions: z.union([
+    z.array(text).min(1, 'Add at least one instruction'),
+    z.object({
+      introduction: text,
+      steps: z.array(z.object({ title: text, text }).strict()).min(1, 'Add at least one step'),
+      note: text.optional(),
+    }).strict(),
+  ]),
+  settings: z.object({ allowBackNavigation: z.boolean(), firstTaskId: id.optional(), taskOrder: z.array(id).min(1).optional() }).strict(),
   scenarios: z.array(scenarioSchema).min(1, 'A study needs at least one scenario'),
 }).strict().superRefine((study, ctx) => {
   const unique = (items: { id: string }[], path: (string | number)[]) => {
@@ -55,6 +73,23 @@ export const studySchema = z.object({
     });
   };
   unique(study.scenarios, ['scenarios']);
+  tables(study.openingBrief?.blocks, ['openingBrief', 'blocks']);
+  const groupedTaskIds = study.settings.taskOrder ?? (study.settings.firstTaskId ? [study.settings.firstTaskId] : []);
+  Object.entries(study.taskBriefs ?? {}).forEach(([taskId, brief]) => {
+    if (!groupedTaskIds.includes(taskId)) {
+      ctx.addIssue({ code: 'custom', path: ['taskBriefs', taskId], message: 'Must match a grouped checkpoint ID' });
+    }
+    tables(brief.blocks, ['taskBriefs', taskId, 'blocks']);
+  });
+  study.settings.taskOrder?.forEach((taskId, index, taskOrder) => {
+    if (taskOrder.indexOf(taskId) !== index) ctx.addIssue({ code: 'custom', path: ['settings', 'taskOrder', index], message: 'Task order cannot contain duplicate IDs' });
+    if (!study.scenarios.some(scenario => scenario.checkpoints.some(checkpoint => checkpoint.id === taskId))) {
+      ctx.addIssue({ code: 'custom', path: ['settings', 'taskOrder', index], message: 'Must match an existing checkpoint ID' });
+    }
+  });
+  if (study.settings.firstTaskId && !study.scenarios.some(scenario => scenario.checkpoints.some(checkpoint => checkpoint.id === study.settings.firstTaskId))) {
+    ctx.addIssue({ code: 'custom', path: ['settings', 'firstTaskId'], message: 'Must match an existing checkpoint ID' });
+  }
   study.scenarios.forEach((scenario, si) => {
     unique(scenario.checkpoints, ['scenarios', si, 'checkpoints']);
     tables(scenario.introduction, ['scenarios', si, 'introduction']);

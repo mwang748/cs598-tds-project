@@ -1,6 +1,6 @@
 # Waypoint · Travel planning preference study
 
-A desktop-first React + TypeScript + Vite app for a university HCI preference study. Scenarios and replies are prewritten in JSON. The app defaults to local Excel/CSV export and can optionally submit completed sessions to Qualtrics.
+A desktop-first React + TypeScript + Vite app for a university HCI preference study. Scenarios and replies are prewritten in JSON. The app defaults to local Excel/CSV export and can optionally save completed sessions to private storage on the study site.
 
 The participant view is a simple chat mockup. Alternative responses look like selectable message bubbles, and the hamburger button reopens the current scenario details. There is no persistent header or study journey sidebar. Researcher tools are available through the small **Researcher** link beneath the chat.
 
@@ -9,7 +9,7 @@ The participant view is a simple chat mockup. Alternative responses look like se
 Install [Node.js](https://nodejs.org/) 22 LTS or newer. In PowerShell:
 
 ```powershell
-cd "C:\Users\minch\Documents\ChatGPT\598 tds project"
+cd "C:\Users\minch\Code\cs598-tds-project"
 npm ci
 npm run dev
 ```
@@ -27,10 +27,10 @@ npm run sample   # regenerate the clearly marked test-data workbook
 
 1. Review the fictional example stimuli before research use. Replace them with your own study content.
 2. Open the app. Read the instructions and click **Start study**. The app generates an anonymous ID, without collecting identifying information.
-3. Read each scenario brief and click **Begin scenario**. For each **New task**, type a message and select **Send**. Choose an AI reply or select an option under **Do it yourself**, when available. Where a follow-up is provided, you can also write your own approach. **Next task** collapses the exchange. **Next scenario** introduces a fresh trip. The exports record selected options and written follow-up answers. The opening chat messages stay in memory for display.
+3. Read the brief and begin the scenarios. Each **New task** shows its question and choices immediately. Choose a response from the list. Manual options use flat cards with radio circles. Where a follow-up is provided, you can also write your own approach. Use **Back** to review earlier answers when enabled. The exports record selected options and written follow-up answers.
 4. Use **Back** to review or change answers, if enabled in the JSON. Responses use stable IDs and exports retain the latest selection.
 5. At completion, click **Download responses** for a formatted `.xlsx`. CSV is available as a fallback. Check your browser’s download list and retain the file. Downloading does not clear answers or prove that a file was permanently saved.
-6. Click **Next participant**, download if needed, acknowledge the reminder and click **Confirm reset**. This clears responses and returns to the welcome screen. The next **Start study** generates a new ID. Cancelling keeps the existing session.
+6. Click **Next participant**, download if needed, then click **Confirm reset**. This clears responses and returns to the welcome screen. The next **Start study** generates a new ID. Cancelling keeps the existing session.
 
 For an early departure, choose **Researcher → Export partial**. A partial workbook includes every checkpoint, with unanswered rows explicitly marked. End/reset through that workspace before the next participant.
 
@@ -42,24 +42,7 @@ For an early departure, choose **Researcher → Export partial**. A partial work
 2. In the project’s Production environment, set `VITE_SITE_RESULTS_ENABLED=true` and add a long, unique `RESEARCHER_RESULTS_PASSWORD` as a **Secret**. Keep the password with the study team.
 3. Redeploy from this branch. Finish a test run and open **Researcher → Saved results**. After entering the password, expand a session to review its answers. Use **Load more** if shown, then **Download all results (.csv)** to export one row per answered task.
 
-The site saves a completed session when the participant clicks **Finish study**. Site storage takes precedence when both server collection modes are enabled. The existing Excel download remains available for local and partial sessions.
-
-## Collect responses in Qualtrics
-
-1. Run `npm run qualtrics:survey`. In a new blank Qualtrics survey, remove the default question and use **Survey → Tools → Import/Export → Import survey** to import `qualtrics-survey.txt`. Review and publish the survey. Keep the imported question export tags and choice labels (the app's option IDs). The chat app contains the full response wording and is the only link participants need.
-2. Check that your Qualtrics account can generate an API token under **Account Settings → Qualtrics IDs** and has access to the destination survey. Use the same page to find the survey ID and datacenter ID.
-3. Import this repository as a Vite project on Vercel. Set the following variables for the intended deployment environment, then deploy the app.
-
-   | Variable | Value |
-   | --- | --- |
-   | `VITE_QUALTRICS_ENABLED` | `true` |
-   | `QUALTRICS_DATACENTER` | The datacenter ID, such as `iad1` |
-   | `QUALTRICS_SURVEY_ID` | The destination survey ID starting with `SV_` |
-   | `QUALTRICS_API_TOKEN` | A server-side secret. Enter it in the hosting settings. |
-
-4. Before collecting study data, use a test survey and complete a pilot from the deployed chat app. Check that **Finish study** confirms the save and that one row appears under **Data & Analysis** with the intended choices, a written-only answer, and the participant ID. Use a separate destination for live responses.
-
-The server looks up the imported field tags and choice labels in the Qualtrics response schema before it creates the response. Each retry uses the same submission key. Only the final option selections, written follow-ups, participant ID, and study content version are submitted. If saving cannot be confirmed, the participant can retry or download Excel/CSV. Preview and studies activated from JSON in the researcher panel use the local flow. If you change the bundled study, regenerate and import its survey before collecting that version. A school VM can use the same handler if its web server routes `POST /api/submit` to it. The plain Vite development server runs the local flow by default.
+The site saves a completed session when the participant clicks **Finish study**. If saving cannot be confirmed, use **Retry saving responses** or download a local copy. Studies activated from JSON use the local flow. Excel and CSV downloads are also available for partial sessions.
 
 ## Change the study through JSON
 
@@ -68,9 +51,7 @@ The server looks up the imported field tags and choice labels in the Qualtrics r
 - Full format and validation rules: [`docs/JSON_FORMAT.md`](docs/JSON_FORMAT.md).
 - Types and runtime Zod schema: [`src/content/schema.ts`](src/content/schema.ts).
 
-Use **Researcher** to upload a `.json` file or paste text. Click **Validate JSON**. Invalid content shows field paths and available scenario/checkpoint IDs; the active study remains intact. A valid candidate shows its title, version, scenarios and counts. Click **Preview imported study**, explore with the **Jump to** selector, then return to **Researcher → Activate study**. Activation is disabled until preview has been opened and while a participant session exists. End/reset that session first.
-
-**Preview active study** also lets you inspect the current configuration. Preview selections never create or modify a participant session. Preview has no response download. You can preview while a real session exists; **Exit preview** returns to its original screen and answers.
+Use **Researcher** to upload a `.json` file or paste text. Click **Validate JSON**. Invalid content shows field paths and available scenario/checkpoint IDs; the active study remains intact. A valid candidate shows its title, version, scenarios and counts. Click **Activate study** to use it for the next participant. If a session is active, use **End / reset session** first. The researcher workspace stays open with the validated file ready to activate.
 
 Imported content lasts only until refresh. To change startup content permanently, save the validated JSON over `public/study.default.json` and reload between sessions. Add/remove/reorder scenarios, checkpoints and options directly in their arrays. Titles, questions, constraints, products, prices and dates all come from JSON. Settings and factors have no hidden effect on stimuli. No response randomization or branching occurs.
 
@@ -90,13 +71,13 @@ src/content/schema.ts      JSON types, validation and counts
 src/session/session.ts     anonymous sessions, latest answers and navigation
 src/components/            blocks, reply bubbles, scenario reminder and researcher UI
 src/export/responses.ts    analysis rows, workbook, CSV and browser downloads
-src/App.tsx                screen flow and the separate preview state
+src/App.tsx                participant flow and researcher workspace
 src/styles.css             desktop layout and accessible interaction styles
 scripts/generate-sample.ts reproducible test-data workbook from the real exporter
 ```
 
-Tab moves between controls. In the message box, Enter sends and Shift+Enter inserts a line break. Arrow keys change the focused reply, Home/End jump within the reply group, and Space/Enter select. Native dialogs trap focus, support Escape, and restore focus on close. Motion respects the operating system’s reduced-motion preference.
+Tab moves between controls. Arrow keys change the focused choice, Home/End jump within the choice group, and Space/Enter select. Native dialogs trap focus, support Escape, and restore focus on close. Motion respects the operating system’s reduced-motion preference.
 
 ## Scope
 
-The Boston travel study uses four combinations of budget and schedule. Each scenario contains flight selection, reservation preparation, hotel selection, and room and rate selection in that order. Add further tasks for a condition to that scenario’s `checkpoints` array. Each task presents four fixed replies and a written follow-up. The demonstration study used by the sample workbook lives in `src/test/fixtures/study.example.json`.
+The Boston travel study has 18 tasks: four flight-selection questions, four combined hotel/room/rate questions, four rental-car-selection questions, three reservation-preparation questions (one per service), one general payment question, and two failure recovery questions. The 12 selection tasks use the four budget and schedule combinations. The reservation pages compare manual preparation with chatbot preparation with or without required review. The payment page compares paying manually, confirming a chatbot-prepared payment, and letting the chatbot submit a previously approved payment. The recovery questions follow the hotel reservation draft and payment tasks. Nothing is booked or paid for. See `docs/HOTEL_SCENARIOS.md` and `docs/RENTAL_CAR_SCENARIOS.md` for the fictional inventories. The scenario reminder updates for the current task without requiring another start click. The sample workbook uses `src/test/fixtures/study.example.json`.

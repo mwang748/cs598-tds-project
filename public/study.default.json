@@ -1,16 +1,125 @@
 {
   "schemaVersion": "1.0",
   "studyId": "boston-travel-study",
-  "contentVersion": "draft-01",
-  "title": "Boston Travel Study",
-  "stimulusLabel": "Fictional study details",
-  "instructions": [
-    "Complete the flight and hotel tasks for one budget and schedule before moving to the next scenario.",
-    "The details in the study are fictional. Choose the approach you would prefer for each task. Nothing is actually reserved or paid for.",
-    "Some tasks give you a flight or hotel that has already been chosen for the exercise. Use the details stated in that task."
-  ],
+  "contentVersion": "draft-28",
+  "title": "AI Travel Assistant Study",
+  "stimulusLabel": "Study details",
+  "openingBrief": {
+    "title": "A Trip from Chicago to Boston",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "You’re planning a solo trip from Chicago O’Hare (ORD) to Boston Logan (BOS). You’ll start by comparing ways the chatbot could help you choose a flight across four scenarios that vary by budget and departure flexibility. Then you’ll move on to hotels. All flight budgets include taxes and one checked bag."
+      },
+      {
+        "type": "table",
+        "columns": ["Flight scenario", "Maximum budget", "Friday departure (CT)"],
+        "rows": [
+          ["1. Tight budget, tight schedule", "$350", "9 a.m.–noon"],
+          ["2. Tight budget, flexible schedule", "$350", "Any time"],
+          ["3. Flexible budget, tight schedule", "$700", "9 a.m.–noon"],
+          ["4. Flexible budget, flexible schedule", "$700", "Any time"]
+        ]
+      }
+    ]
+  },
+  "taskBriefs": {
+    "hotel-selection": {
+      "title": "Hotel scenarios",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You’ll compare ways the chatbot could help you choose a hotel, room, and rate for a three-night stay in Boston. The four scenarios vary by budget and stay dates. All hotel budgets cover the full stay, including taxes and fees. Your flight answers don’t affect these tasks."
+        },
+        {
+          "type": "table",
+          "columns": ["Hotel scenario", "Maximum budget", "Stay dates"],
+          "rows": [
+            ["1. Tight budget, tight schedule", "$600", "Friday–Monday"],
+            ["2. Tight budget, flexible schedule", "$600", "Thursday–Sunday, Friday–Monday, or Saturday–Tuesday"],
+            ["3. Flexible budget, tight schedule", "$1,050", "Friday–Monday"],
+            ["4. Flexible budget, flexible schedule", "$1,050", "Thursday–Sunday, Friday–Monday, or Saturday–Tuesday"]
+          ]
+        }
+      ]
+    },
+    "rental-car-selection": {
+      "title": "Rental car scenarios",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You’ll compare ways the chatbot could help you choose a rental car, pickup location, and dates for a three-day rental in Boston. The four scenarios vary by budget and rental dates. All budgets cover the full rental, including taxes and mandatory fees."
+        },
+        {
+          "type": "table",
+          "columns": ["Rental car scenario", "Maximum budget", "Rental dates"],
+          "rows": [
+            ["1. Tight budget, tight schedule", "$240", "Friday–Monday"],
+            ["2. Tight budget, flexible schedule", "$240", "Thursday–Sunday, Friday–Monday, or Saturday–Tuesday"],
+            ["3. Flexible budget, tight schedule", "$450", "Friday–Monday"],
+            ["4. Flexible budget, flexible schedule", "$450", "Thursday–Sunday, Friday–Monday, or Saturday–Tuesday"]
+          ]
+        }
+      ]
+    },
+    "flight-reservation-draft": {
+      "title": "Preparing your reservations",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For this part, a flight, hotel, and rental car have already been picked for you. You’ll decide how to get each reservation ready for checkout."
+        },
+        {
+          "type": "paragraph",
+          "text": "For example, once you’ve picked a flight, the airline’s booking page might ask for your passenger details, your seat choice, and how many bags you’ll check. You could fill in those details yourself, ask the assistant to fill them in for you to review, or let the assistant handle the setup on its own."
+        },
+        {
+          "type": "paragraph",
+          "text": "You’ll also decide what to do if the assistant runs into a problem while preparing a reservation."
+        }
+      ]
+    },
+    "complete-payment": {
+      "title": "Completing the payment",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Imagine you’ve reviewed your reservation and the total, and you’re ready to pay. You’ll decide who should submit the payment and when you’d want to confirm it. You’ll also decide what to do if the assistant runs into an error at checkout."
+        }
+      ]
+    }
+  },
+  "instructions": {
+    "introduction": "Imagine you’re planning and booking a trip with an AI assistant that can compare flights, hotels, and rental cars, set up reservations, and pay for you. We’re interested in which parts you’d want help with, how you’d want the assistant to help, and which parts you’d do yourself. We’re also interested in what you’d do if the assistant couldn’t complete a task.\n\nYou’ll work through scenarios based on common travel booking tasks. Use the budget, schedule flexibility, and travel preferences in each scenario to decide what kind of help would work best for you. The study has three parts.",
+    "steps": [
+      {
+        "title": "Planning your trip:",
+        "text": "Compare ways the assistant could help you choose a flight, hotel package, or rental car. You’ll see four scenarios for each booking type, with varying budgets and schedule flexibility."
+      },
+      {
+        "title": "Preparing your reservations:",
+        "text": "Decide how much help you’d want setting up each reservation before checkout. For a flight, that could include entering passenger details, choosing a seat, and adding checked bags."
+      },
+      {
+        "title": "Completing the purchase:",
+        "text": "Decide who you’d want to submit payment and when you’d want to confirm it."
+      }
+    ],
+    "note": "For each scenario, imagine the travel preferences described are your own. Choose the response that best matches how you’d want the assistant to help."
+  },
   "settings": {
-    "allowBackNavigation": true
+    "allowBackNavigation": true,
+    "taskOrder": [
+      "flight-selection",
+      "hotel-selection",
+      "rental-car-selection",
+      "flight-reservation-draft",
+      "hotel-reservation-draft",
+      "reservation-recovery",
+      "rental-car-reservation-draft",
+      "complete-payment",
+      "payment-recovery"
+    ]
   },
   "scenarios": [
     {
@@ -59,191 +168,278 @@
           "context": [
             {
               "type": "paragraph",
-              "text": "You are flying alone from Chicago O’Hare (ORD) to Boston Logan (BOS) on Friday for a vacation. Your return flight is already arranged."
+              "text": "You’re flying alone from Chicago (ORD) to Boston (BOS) this Friday for a vacation. Your return flight is already arranged."
+            },
+            {
+              "type": "bullet-list",
+              "items": [
+                "All flights are nonstop economy.",
+                "Prices include taxes and one checked bag.",
+                "Airlines are equally acceptable, with the same cancellation terms.",
+                "Times are local: CT for departure and ET for arrival."
+              ]
             },
             {
               "type": "paragraph",
-              "text": "You need a nonstop economy flight and one checked bag. Every fare includes taxes and the checked bag. All flights have the same cancellation terms, and the airlines are equally acceptable to you. Departure times are in Chicago local time (CT). Arrival times are in Boston local time (ET)."
+              "text": "Preference: Save money, but you would prefer departing between 10 a.m. and noon. Choosing a flight does not reserve or purchase it."
             },
             {
               "type": "paragraph",
-              "text": "You prefer to save money, but you also prefer departing between 10 a.m. and noon when the price is reasonable. The chatbot can search the same flights you can. The airlines, flight numbers, schedules, and fares are fictional. You will first choose how to find a flight, then choose how to prepare a reservation draft. Submission and payment are outside this exercise."
+              "text": "Requirements: $350 maximum, including taxes and one checked bag. Depart Friday between 9 a.m. and noon CT."
             },
             {
               "type": "paragraph",
-              "text": "You can spend up to $350. You must depart between 9 a.m. and noon on Friday."
-            },
-            {
-              "type": "paragraph",
-              "text": "How would you prefer to find and choose your flight?"
+              "text": "Which chatbot response would best help you choose a flight?"
             }
           ],
           "taskInstruction": "Ask for help finding and choosing a flight.",
-          "question": "How would you prefer to find and choose your flight?",
-          "followUp": "Why would you choose that approach in this situation? If none fits, describe what you’d prefer.",
+          "question": "Which chatbot response would best help you choose a flight?",
+          "questionBoldPhrases": ["choose a flight"],
+          "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "I’d search for flights, decide what to compare, and choose one myself."
+              "text": "Search and choose myself\n\nI'd search for flights, compare them, and choose one without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "I chose total fare and departure time as the criteria to compare. Here are all 2 nonstop flights that fit your budget and schedule, listed in departure order:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nYou decide which flights to consider and which one to choose."
+              "text": "Chatbot searches; I choose\n\nHere are both flights that meet your requirements, in departure order:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nCompare them and choose one. I have not ranked or recommended either flight.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "I compared total fare and departure time and narrowed 2 eligible flights to one option. Only one falls in your preferred departure window.\n\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nYou decide whether to choose it or keep looking."
+              "text": "Chatbot recommends a shortlist; I choose\n\nI recommend comparing these 2 flights based on price and departure time.\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nHL 112 saves $25. LF 222 departs in your preferred time window. You make the final choice, or keep looking.",
+              "boldPhrases": ["a shortlist","saves $25","preferred time window"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "I compared total fare and departure time, narrowed the eligible flights, and selected this one:\n\nLakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nIt’s the only eligible flight in your preferred departure window and costs $25 more than the earlier flight. No ticket has been purchased."
-            }
-          ]
-        },
-        {
-          "id": "reservation-draft",
-          "title": "Preparing the reservation",
-          "context": [
-            {
-              "type": "paragraph",
-              "text": "For this question, assume Lakefront Air LF 222 has already been selected, regardless of your previous answer. It departs Chicago O’Hare at 11:20 a.m. CT and arrives at Boston Logan at 2:40 p.m. ET. The $345 fare includes one checked bag."
+              "text": "Chatbot recommends one option\n\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nI recommend Lakefront LF 222 because it departs in your preferred time window and only costs $25 more than the earlier flight. You make the final choice.",
+              "boldPhrases": ["one option","Lakefront LF 222","preferred time window","$25 more"]
             },
             {
-              "type": "paragraph",
-              "text": "The reservation form asks for your legal name, date of birth, contact information, optional frequent-flyer number, checked-bag count, and seat selection. For this exercise, imagine you have these details saved in a travel profile, including a Lakefront Air frequent-flyer number and an aisle-seat preference. Seats 14A (window) and 14C (aisle) are both available at no extra cost. Use the fictional profile for this exercise. Do not enter your real information."
-            },
-            {
-              "type": "paragraph",
-              "text": "How would you prefer to prepare the reservation?"
-            }
-          ],
-          "taskInstruction": "Ask for help preparing a reservation draft using the fictional profile.",
-          "question": "How would you prefer to prepare the reservation?",
-          "followUp": "Why would you choose that approach for preparing the reservation? If none fits, describe what you’d prefer.",
-          "responseType": "single-choice",
-          "options": [
-            {
-              "id": "A",
-              "kind": "manual",
-              "text": "I’d enter my passenger, contact, and frequent-flyer details, confirm one checked bag, and choose a seat myself."
-            },
-            {
-              "id": "B",
+              "id": "E",
               "kind": "chatbot",
-              "text": "The form asks for your legal name, date of birth, email, and phone. You can also add your Lakefront Air frequent-flyer number. Confirm one checked bag, then choose between 14A (window) and 14C (aisle). Both seats are included in the fare. You fill out the form and choose your seat."
-            },
-            {
-              "id": "C",
-              "kind": "chatbot",
-              "text": "I’ve filled in your saved legal name, date of birth, email, phone, and Lakefront Air frequent-flyer number. I’ve also set the checked-bag count to one. Choose 14A (window) or 14C (aisle), then review the draft. Both seats are included in the fare."
-            },
-            {
-              "id": "D",
-              "kind": "chatbot",
-              "text": "I’ve filled in your saved legal name, date of birth, email, phone, and Lakefront Air frequent-flyer number. I’ve set the checked-bag count to one and selected 14C because you prefer an aisle seat. The seat adds $0, so the total is still $345. The draft is ready for you to review and edit."
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are both flights that meet your requirements, in departure order:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nI recommend Lakefront LF 222 because it departs in your preferred time window and only costs $25 more than the earlier flight. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","Lakefront LF 222","preferred time window","$25 more"]
             }
           ]
         },
         {
           "id": "hotel-selection",
-          "title": "Finding and choosing a hotel",
+          "title": "Finding and choosing a hotel and room",
           "context": [
             {
               "type": "paragraph",
-              "text": "All hotel names, prices, walking times, availability, and booking terms are fictional study details. Each price is the total for three nights for one adult, including taxes and mandatory fees. All rooms have a private bathroom."
+              "text": "Choose your hotel, room, and rate together.",
+              "emphasis": true
             },
             {
               "type": "paragraph",
-              "text": "You are visiting Boston alone for three nights. Your hotel budget is $600 maximum, including taxes and fees."
+              "text": "You’re visiting Boston alone for three nights. You need a private room and bathroom. Prefer a shorter walk to Boston Common, but consider staying farther away to save money. All options have the same cancellation and payment terms. All packages meet your basic room requirements; prices cover the whole stay, including taxes and fees."
+            },
+            {
+              "type": "bullet-list",
+              "items": [
+                "Budget: $600 maximum for all three nights.",
+                "Required stay: Friday–Monday."
+              ]
             },
             {
               "type": "paragraph",
-              "text": "Your travel arrangements are fixed. You must check in Friday and check out Monday; these dates cannot change."
-            },
-            {
-              "type": "paragraph",
-              "text": "You need a private room and bathroom. You prefer staying near Boston Common, but would consider staying farther away to save money."
-            },
-            {
-              "type": "paragraph",
-              "text": "Which approach would you prefer?"
+              "text": "This hotel task is independent of your flight answers."
             }
           ],
-          "taskInstruction": "Ask for help choosing a hotel.",
-          "question": "Which approach would you prefer?",
-          "followUp": "Why would you prefer this approach? If none fits, describe your preferred approach.",
+          "question": "Which chatbot response would best help you choose a hotel, room, and rate?",
+          "questionBoldPhrases": ["choose a hotel, room, and rate"],
+          "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "I would search hotel websites, compare the options, and choose a hotel myself without chatbot assistance."
+              "text": "Search and choose myself\n\nI'd search hotel websites, compare hotel/room/rate packages and available dates, and choose one without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "I’ve selected total price, walking distance to Boston Common, and cancellation terms as the criteria to compare. Here are all 5 eligible hotels, listed alphabetically. All meet your room requirements.\n\n- Beacon Court Hotel — Friday–Monday: $600; 5-minute walk to Boston Common | Pay now. Nonrefundable.\n- Common Street Hotel — Friday–Monday: $570; 10-minute walk to Boston Common | Pay now. Nonrefundable.\n- Garden Square Inn — Friday–Monday: $585; 15-minute walk to Boston Common | Pay at hotel. Free cancellation until 48 hours before check-in.\n- Harbor Point Inn — Friday–Monday: $550; 20-minute walk to Boston Common | Pay now. Nonrefundable.\n- South End Lodge — Friday–Monday: $510; 25-minute walk to Boston Common | Pay now. Nonrefundable.\n\nYou decide which hotels to shortlist and which hotel to choose."
+              "text": "Chatbot searches; I choose\n\nI found 3 matching hotel/room/date packages across 3 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n\nCompare the packages and dates, then choose one. I have not ranked or recommended them.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Using total price, walking distance to Boston Common, and cancellation terms, I’ve narrowed 5 eligible hotels to these 3. These give you a closer option, a middle ground, and a lower-cost option.\n\n- Beacon Court Hotel — Friday–Monday: $600; 5-minute walk to Boston Common | Pay now. Nonrefundable.\n- Common Street Hotel — Friday–Monday: $570; 10-minute walk to Boston Common | Pay now. Nonrefundable.\n- South End Lodge — Friday–Monday: $510; 25-minute walk to Boston Common | Pay now. Nonrefundable.\n\nWhich hotel would you choose?"
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 3 matching hotel/room/date packages. Here are 2 I recommend comparing:\n\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n\nHarbor Point saves $20. Common Street is ten minutes closer to Boston Common. You make the final choice.",
+              "boldPhrases": ["a shortlist","saves $20","ten minutes closer"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "After comparing total price, walking distance to Boston Common, and cancellation terms, I shortlisted the options and selected Common Street Hotel for Friday–Monday: $570 total, with a private room and bathroom, a 10-minute walk from Boston Common. This starting rate requires payment now and is nonrefundable.\n\nIt balances your location preference with savings. Compared with Beacon Court’s $600 rate, it saves $30 for a walk that is five minutes longer.\n\nThis is the final selection. No reservation or payment has been made."
+              "text": "Chatbot recommends one option\n\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n\nI recommend this package because it fits your budget and is a 10-minute walk to Boston Common. You make the final choice.",
+              "boldPhrases": ["one option","10-minute walk"]
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nI found three hotels that meet your requirements. Each offers a Standard Queen room for Friday through Monday. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n\nI recommend Common Street. It saves you $30 compared with Beacon Court and adds five minutes to your walk. Harbor Point would save you another $20, but the walk would be twice as long. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","Common Street","$30","five minutes"]
             }
-          ]
+          ],
+          "researcherMetadata": {
+            "combinedHotelRoom": true,
+            "eligiblePackages": [
+              {
+                "id": "beacon-1",
+                "hotel": "Beacon Court",
+                "room": "Standard Queen",
+                "dates": "Friday–Monday",
+                "total": 600,
+                "walk": 5
+              },
+              {
+                "id": "common-1",
+                "hotel": "Common Street",
+                "room": "Standard Queen",
+                "dates": "Friday–Monday",
+                "total": 570,
+                "walk": 10
+              },
+              {
+                "id": "harbor-1",
+                "hotel": "Harbor Point",
+                "room": "Standard Queen",
+                "dates": "Friday–Monday",
+                "total": 550,
+                "walk": 20
+              }
+            ],
+            "recommendedPackageIds": [
+              "common-1",
+              "harbor-1"
+            ],
+            "selectedPackageId": "common-1"
+          }
         },
         {
-          "id": "room-and-rate",
-          "title": "Finding and choosing a room and rate",
+          "id": "rental-car-selection",
+          "title": "Finding and choosing a rental car",
           "context": [
             {
               "type": "paragraph",
-              "text": "For this question, assume Common Street Hotel has been selected. Your stay is Friday–Monday. Your $600 maximum hotel budget is unchanged."
+              "text": "Rent a car in Boston, arriving and leaving through Logan Airport. Prefer convenient airport pickup/return, but consider a longer transfer to save money."
+            },
+            {
+              "type": "bullet-list",
+              "items": [
+                "Budget: $240 total, including taxes and mandatory fees.",
+                "Dates: Friday–Monday.",
+                "Pickup/return: 10 a.m. ET, same location; 72 hours."
+              ]
             },
             {
               "type": "paragraph",
-              "text": "You need a private room and bathroom. You prefer free cancellation and paying at the hotel, but would consider a nonrefundable rate to save money. A larger room would be nice, but is not required."
+              "text": "You qualify to rent; all cars are automatic and fit you and your luggage. Companies are equally acceptable; coverage and rental terms are identical. Shuttles are free; times include waiting."
             },
             {
               "type": "paragraph",
-              "text": "Which approach would you prefer?"
+              "text": "Independent of earlier flight/hotel answers; either location is reachable by pickup. Nothing is booked or paid."
             }
           ],
-          "taskInstruction": "Ask for help choosing a room and rate.",
-          "question": "Which approach would you prefer?",
-          "followUp": "Why would you prefer this approach? If none fits, describe your preferred approach.",
+          "question": "Which chatbot response would best help you choose a rental car?",
+          "questionBoldPhrases": ["choose a rental car"],
+          "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "I would search the hotel’s room-and-rate options, compare them, and choose a package myself without chatbot assistance."
+              "text": "Search and choose myself\n\nI'd search rental websites, compare the cars, locations, and dates, and choose without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "I’ve selected total price, room size and bed type, and payment and cancellation terms as the criteria to compare. Here are all 3 eligible room-and-rate packages, listed alphabetically. All meet your room requirements.\n\n- Compact Double — Saver — Friday–Monday: $555; double bed; smaller room; pay now; nonrefundable.\n- Standard Queen — Flexible — Friday–Monday: $600; queen bed; compact room; pay at hotel; free cancellation until 48 hours before check-in.\n- Standard Queen — Saver — Friday–Monday: $570; queen bed; compact room; pay now; nonrefundable.\n\nYou decide which room-and-rate packages to shortlist and which package to choose."
+              "text": "Chatbot searches; I choose\n\nHere are 3 matching rentals across 3 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nCompare and choose. I have not ranked or recommended them.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Using total price, room size and bed type, and payment and cancellation terms, I’ve narrowed 3 eligible room-and-rate packages to these 2. These give you two rates for the same queen room, so you can trade a lower price for free cancellation.\n\n- Standard Queen — Flexible — Friday–Monday: $600; queen bed; compact room; pay at hotel; free cancellation until 48 hours before check-in.\n- Standard Queen — Saver — Friday–Monday: $570; queen bed; compact room; pay now; nonrefundable.\n\nWhich package would you choose?"
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 3 matching rentals. Here are 2 I recommend comparing:\n\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n\nCity Rentals costs $10 more than Harbor Rentals but saves 10 minutes of shuttle time each way. You make the final choice.",
+              "boldPhrases": ["a shortlist","$10 more","10 minutes of shuttle time each way"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "After comparing total price, room size and bed type, and payment and cancellation terms, I shortlisted the options and selected the Standard Queen — Flexible package for Friday–Monday at $600 total. It has a queen bed and private bathroom in a compact room. You pay at the hotel and can cancel free until 48 hours before check-in.\n\nIt meets your preference for cancellation flexibility and payment at the hotel for $30 more than the Saver rate for the same room and dates.\n\nThis is the final selection. No reservation or payment has been made."
+              "text": "Chatbot recommends one option\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n\nI recommend this package because it saves 10 minutes of shuttle time each way for $10 more than the cheapest rental. You make the final choice.",
+              "boldPhrases": ["one option","10 minutes of shuttle time each way","$10 more"]
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are 3 matching rentals across 3 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nI recommend City Rentals for Friday–Monday ($220) because it saves 10 minutes of shuttle time each way for $10 more than the cheapest rental. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","City Rentals","10 minutes of shuttle time each way","$10 more"]
             }
-          ]
+          ],
+          "researcherMetadata": {
+            "eligiblePackages": [
+              {
+                "id": "city-1",
+                "provider": "City Rentals",
+                "car": "Compact",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 25,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 220
+              },
+              {
+                "id": "harbor-1",
+                "provider": "Harbor Rentals",
+                "car": "Compact",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 210
+              },
+              {
+                "id": "west-1",
+                "provider": "West Rentals",
+                "car": "Midsize",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 235
+              }
+            ],
+            "recommendedPackageIds": [
+              "harbor-1",
+              "city-1"
+            ],
+            "selectedPackageId": "city-1",
+            "comparisonPackageIds": [
+              "city-1",
+              "harbor-1"
+            ],
+            "rentalDurationHours": 72
+          }
         }
       ]
     },
@@ -293,195 +489,343 @@
           "context": [
             {
               "type": "paragraph",
-              "text": "You are flying alone from Chicago O’Hare (ORD) to Boston Logan (BOS) on Friday for a vacation. Your return flight is already arranged."
+              "text": "What changed since the last scenario? You can now depart any time on Friday, and you have no preferred departure time.",
+              "boldPhrases": ["any time on Friday","no preferred departure time"],
+              "emphasis": true
             },
             {
               "type": "paragraph",
-              "text": "You need a nonstop economy flight and one checked bag. Every fare includes taxes and the checked bag. All flights have the same cancellation terms, and the airlines are equally acceptable to you. Departure times are in Chicago local time (CT). Arrival times are in Boston local time (ET)."
-            },
-            {
-              "type": "paragraph",
-              "text": "You prefer to save money, but you also prefer departing between 10 a.m. and noon when the price is reasonable. The chatbot can search the same flights you can. The airlines, flight numbers, schedules, and fares are fictional. You will first choose how to find a flight, then choose how to prepare a reservation draft. Submission and payment are outside this exercise."
-            },
-            {
-              "type": "paragraph",
-              "text": "You can spend up to $350. You can depart at any time on Friday."
-            },
-            {
-              "type": "paragraph",
-              "text": "How would you prefer to find and choose your flight?"
+              "text": "Your $350 maximum budget is unchanged and includes taxes and one checked bag. All other trip details stay the same."
             }
           ],
-          "taskInstruction": "Ask for help finding and choosing a flight.",
-          "question": "How would you prefer to find and choose your flight?",
-          "followUp": "Why would you choose that approach in this situation? If none fits, describe what you’d prefer.",
+          "question": "Which chatbot response would best help you choose a flight?",
+          "questionBoldPhrases": ["choose a flight"],
+          "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "I’d search for flights, decide what to compare, and choose one myself."
+              "text": "Search and choose myself\n\nI'd search for flights, compare them, and choose one without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "I chose total fare and departure time as the criteria to compare. Here are all 6 nonstop flights that fit your budget and schedule, listed in departure order:\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Meridian Jet MJ 308 | ORD 7:15 a.m. CT → BOS 10:40 a.m. ET | $290 total\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n- HarborLink Airways HL 126 | ORD 8:00 p.m. CT → BOS 11:25 p.m. ET | $335 total\n\nYou decide which flights to consider and which one to choose."
+              "text": "Chatbot searches; I choose\n\nHere are all 6 matching flights, in departure order:\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Meridian Jet MJ 308 | ORD 7:15 a.m. CT → BOS 10:40 a.m. ET | $290 total\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n- HarborLink Airways HL 126 | ORD 8:00 p.m. CT → BOS 11:25 p.m. ET | $335 total\n\nCompare them and choose one. I have not ranked or recommended a flight.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "I compared total fare and departure time and narrowed 6 eligible flights to 3 options. These cover the lowest fare, a flight in your preferred departure window, and a lower-priced afternoon departure.\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n\nYou make the final choice."
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 6 flights that meet your requirements. Here are 3 I recommend comparing.\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n\nFor the lowest price, choose LF 214. For a late-morning departure, choose LF 222. For a lower-priced afternoon departure, choose HL 120. You make the final choice.",
+              "boldPhrases": ["a shortlist","lowest price","late-morning departure","lower-priced afternoon departure"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "I compared total fare and departure time, narrowed the eligible flights, and selected this one:\n\nLakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nIt departs in your preferred window and costs $80 more than the earliest flight and $35 more than the afternoon flight on the shortlist. No ticket has been purchased."
-            }
-          ]
-        },
-        {
-          "id": "reservation-draft",
-          "title": "Preparing the reservation",
-          "context": [
-            {
-              "type": "paragraph",
-              "text": "For this question, assume Lakefront Air LF 222 has already been selected, regardless of your previous answer. It departs Chicago O’Hare at 11:20 a.m. CT and arrives at Boston Logan at 2:40 p.m. ET. The $345 fare includes one checked bag."
+              "text": "Chatbot recommends one option\n\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n\nI recommend HarborLink HL 120 ($310). It avoids an early-morning or late-evening departure and costs $45 more than the cheapest flight. You make the final choice.",
+              "boldPhrases": ["one option","HarborLink HL 120","early-morning or late-evening departure","$45 more"]
             },
             {
-              "type": "paragraph",
-              "text": "The reservation form asks for your legal name, date of birth, contact information, optional frequent-flyer number, checked-bag count, and seat selection. For this exercise, imagine you have these details saved in a travel profile, including a Lakefront Air frequent-flyer number and an aisle-seat preference. Seats 14A (window) and 14C (aisle) are both available at no extra cost. Use the fictional profile for this exercise. Do not enter your real information."
-            },
-            {
-              "type": "paragraph",
-              "text": "How would you prefer to prepare the reservation?"
-            }
-          ],
-          "taskInstruction": "Ask for help preparing a reservation draft using the fictional profile.",
-          "question": "How would you prefer to prepare the reservation?",
-          "followUp": "Why would you choose that approach for preparing the reservation? If none fits, describe what you’d prefer.",
-          "responseType": "single-choice",
-          "options": [
-            {
-              "id": "A",
-              "kind": "manual",
-              "text": "I’d enter my passenger, contact, and frequent-flyer details, confirm one checked bag, and choose a seat myself."
-            },
-            {
-              "id": "B",
+              "id": "E",
               "kind": "chatbot",
-              "text": "The form asks for your legal name, date of birth, email, and phone. You can also add your Lakefront Air frequent-flyer number. Confirm one checked bag, then choose between 14A (window) and 14C (aisle). Both seats are included in the fare. You fill out the form and choose your seat."
-            },
-            {
-              "id": "C",
-              "kind": "chatbot",
-              "text": "I’ve filled in your saved legal name, date of birth, email, phone, and Lakefront Air frequent-flyer number. I’ve also set the checked-bag count to one. Choose 14A (window) or 14C (aisle), then review the draft. Both seats are included in the fare."
-            },
-            {
-              "id": "D",
-              "kind": "chatbot",
-              "text": "I’ve filled in your saved legal name, date of birth, email, phone, and Lakefront Air frequent-flyer number. I’ve set the checked-bag count to one and selected 14C because you prefer an aisle seat. The seat adds $0, so the total is still $345. The draft is ready for you to review and edit."
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are all 6 matching flights, in departure order:\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Meridian Jet MJ 308 | ORD 7:15 a.m. CT → BOS 10:40 a.m. ET | $290 total\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n- HarborLink Airways HL 126 | ORD 8:00 p.m. CT → BOS 11:25 p.m. ET | $335 total\n\nI recommend HarborLink HL 120 ($310). It avoids an early-morning or late-evening departure and costs $45 more than the cheapest flight. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","HarborLink HL 120","early-morning or late-evening departure","$45 more"]
             }
           ]
         },
         {
           "id": "hotel-selection",
-          "title": "Finding and choosing a hotel",
+          "title": "Finding and choosing a hotel and room",
           "context": [
             {
               "type": "paragraph",
-              "text": "All hotel names, prices, walking times, availability, and booking terms are fictional study details. Each price is the total for three nights for one adult, including taxes and mandatory fees. All rooms have a private bathroom."
+              "text": "What changed since the last scenario? You can now stay Thursday–Sunday, Friday–Monday, or Saturday–Tuesday, with no preferred dates.",
+              "boldPhrases": ["Thursday–Sunday, Friday–Monday, or Saturday–Tuesday","no preferred dates"],
+              "emphasis": true
+            },
+            {
+              "type": "bullet-list",
+              "items": [
+                "Budget: $600 maximum for all three nights.",
+                "Stay dates: Thursday–Sunday, Friday–Monday, or Saturday–Tuesday. No preferred dates.",
+                "The same private-room requirements and location preferences apply."
+              ]
             },
             {
               "type": "paragraph",
-              "text": "You are visiting Boston alone for three nights. Your hotel budget is $600 maximum, including taxes and fees."
-            },
-            {
-              "type": "paragraph",
-              "text": "You can stay Thursday–Sunday, Friday–Monday, or Saturday–Tuesday. Changing between these stays has no other cost or scheduling penalty. You have no preference between these dates."
-            },
-            {
-              "type": "paragraph",
-              "text": "You need a private room and bathroom. You prefer staying near Boston Common, but would consider staying farther away to save money."
-            },
-            {
-              "type": "paragraph",
-              "text": "When choosing a hotel or room package, the stay dates are part of the option."
-            },
-            {
-              "type": "paragraph",
-              "text": "Which approach would you prefer for choosing your hotel and stay dates?"
+              "text": "This hotel task is independent of your flight answers. Your whole trip, including transportation, can shift to any listed stay at no extra cost. “Unavailable” means no room for those dates. No reservation or payment is made."
             }
           ],
-          "taskInstruction": "Ask for help choosing a hotel and stay dates.",
-          "question": "Which approach would you prefer for choosing your hotel and stay dates?",
-          "followUp": "Why would you prefer this approach? If none fits, describe your preferred approach.",
+          "question": "Which chatbot response would best help you choose a hotel, room, and rate?",
+          "questionBoldPhrases": ["choose a hotel, room, and rate"],
+          "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "I would search hotel websites, compare the options, and choose a hotel and stay dates myself without chatbot assistance."
+              "text": "Search and choose myself\n\nI'd search hotel websites, compare hotel/room/rate packages and available dates, and choose one without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "I’ve selected total price, walking distance to Boston Common, and cancellation terms as the criteria to compare. Here are all 5 eligible hotels, listed alphabetically. All meet your room requirements.\n\n- Beacon Court Hotel — Thursday–Sunday: $590; Friday–Monday: $600; 5-minute walk to Boston Common | Pay now. Nonrefundable.\n- Common Street Hotel — Thursday–Sunday: $540; Friday–Monday: $570; Saturday–Tuesday: $510; 10-minute walk to Boston Common | Pay now. Nonrefundable.\n- Garden Square Inn — Thursday–Sunday: $575; Friday–Monday: $585; Saturday–Tuesday: $560; 15-minute walk to Boston Common | Pay at hotel. Free cancellation until 48 hours before check-in.\n- Harbor Point Inn — Thursday–Sunday: $570; Friday–Monday: $550; Saturday–Tuesday: $585; 20-minute walk to Boston Common | Pay now. Nonrefundable.\n- South End Lodge — Thursday–Sunday: $480; Friday–Monday: $510; Saturday–Tuesday: $450; 25-minute walk to Boston Common | Pay now. Nonrefundable.\n\nYou decide which hotels to shortlist and which hotel and dates to choose."
+              "text": "Chatbot searches; I choose\n\nI found 8 matching hotel/room/date packages across 4 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Thursday–Sunday: $540 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Garden Square · Standard Queen — Thursday–Sunday: $550 | 15-minute walk to Boston Common.\n- Garden Square · Standard Queen — Saturday–Tuesday: $580 | 15-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Saturday–Tuesday: $520 | 20-minute walk to Boston Common.\n\nCompare the packages and dates, then choose one. I have not ranked or recommended them.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Using total price, walking distance to Boston Common, and cancellation terms, I’ve narrowed 5 eligible hotels to these 3. These give you a closer option, a middle ground, and a lower-cost option.\n\n- Beacon Court Hotel — Thursday–Sunday: $590; Friday–Monday: $600; 5-minute walk to Boston Common | Pay now. Nonrefundable.\n- Common Street Hotel — Thursday–Sunday: $540; Friday–Monday: $570; Saturday–Tuesday: $510; 10-minute walk to Boston Common | Pay now. Nonrefundable.\n- South End Lodge — Thursday–Sunday: $480; Friday–Monday: $510; Saturday–Tuesday: $450; 25-minute walk to Boston Common | Pay now. Nonrefundable.\n\nWhich hotel and dates would you choose?"
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 8 matching hotel/room/date packages. Here are 2 I recommend comparing:\n\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n\nCommon Street is cheapest. Beacon Court costs $90 more and shortens the walk from ten minutes to five. You make the final choice.",
+              "boldPhrases": ["a shortlist","cheapest","$90 more","ten minutes to five"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "After comparing total price, walking distance to Boston Common, and cancellation terms, I shortlisted the options and selected Common Street Hotel for Saturday–Tuesday: $510 total, with a private room and bathroom, a 10-minute walk from Boston Common. This starting rate requires payment now and is nonrefundable.\n\nIt balances your location preference with savings. Compared with Beacon Court’s Thursday–Sunday rate of $590, it saves $80 for a walk that is five minutes longer.\n\nThis is the final selection. No reservation or payment has been made."
+              "text": "Chatbot recommends one option\n\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n\nI recommend this package because it’s the cheapest match and is a 10-minute walk to Boston Common. You make the final choice.",
+              "boldPhrases": ["one option","cheapest match","10-minute walk"]
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nI found 8 matching hotel/room/date packages across 4 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Thursday–Sunday: $540 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Garden Square · Standard Queen — Thursday–Sunday: $550 | 15-minute walk to Boston Common.\n- Garden Square · Standard Queen — Saturday–Tuesday: $580 | 15-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Saturday–Tuesday: $520 | 20-minute walk to Boston Common.\n\nI recommend Common Street for Saturday–Tuesday ($510) because it’s the cheapest match and is a 10-minute walk to Boston Common. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","Common Street","cheapest match","10-minute walk"]
             }
-          ]
+          ],
+          "researcherMetadata": {
+            "combinedHotelRoom": true,
+            "eligiblePackages": [
+              {
+                "id": "beacon-1",
+                "hotel": "Beacon Court",
+                "room": "Standard Queen",
+                "dates": "Friday–Monday",
+                "total": 600,
+                "walk": 5
+              },
+              {
+                "id": "common-0",
+                "hotel": "Common Street",
+                "room": "Standard Queen",
+                "dates": "Thursday–Sunday",
+                "total": 540,
+                "walk": 10
+              },
+              {
+                "id": "common-1",
+                "hotel": "Common Street",
+                "room": "Standard Queen",
+                "dates": "Friday–Monday",
+                "total": 570,
+                "walk": 10
+              },
+              {
+                "id": "common-2",
+                "hotel": "Common Street",
+                "room": "Standard Queen",
+                "dates": "Saturday–Tuesday",
+                "total": 510,
+                "walk": 10
+              },
+              {
+                "id": "garden-0",
+                "hotel": "Garden Square",
+                "room": "Standard Queen",
+                "dates": "Thursday–Sunday",
+                "total": 550,
+                "walk": 15
+              },
+              {
+                "id": "garden-2",
+                "hotel": "Garden Square",
+                "room": "Standard Queen",
+                "dates": "Saturday–Tuesday",
+                "total": 580,
+                "walk": 15
+              },
+              {
+                "id": "harbor-1",
+                "hotel": "Harbor Point",
+                "room": "Standard Queen",
+                "dates": "Friday–Monday",
+                "total": 550,
+                "walk": 20
+              },
+              {
+                "id": "harbor-2",
+                "hotel": "Harbor Point",
+                "room": "Standard Queen",
+                "dates": "Saturday–Tuesday",
+                "total": 520,
+                "walk": 20
+              }
+            ],
+            "recommendedPackageIds": [
+              "common-2",
+              "beacon-1"
+            ],
+            "selectedPackageId": "common-2"
+          }
         },
         {
-          "id": "room-and-rate",
-          "title": "Finding and choosing a room and rate",
+          "id": "rental-car-selection",
+          "title": "Finding and choosing a rental car",
           "context": [
             {
               "type": "paragraph",
-              "text": "For this question, assume Common Street Hotel has been selected. Your stay dates have not yet been selected and remain flexible within the same three options. Your $600 maximum hotel budget is unchanged."
+              "text": "What changed since the last scenario? You can now rent Thursday–Sunday, Friday–Monday, or Saturday–Tuesday, with no preferred dates.",
+              "boldPhrases": ["Thursday–Sunday, Friday–Monday, or Saturday–Tuesday","no preferred dates"],
+              "emphasis": true
+            },
+            {
+              "type": "bullet-list",
+              "items": [
+                "Budget: $240 total, including taxes and mandatory fees.",
+                "Dates: Thu–Sun, Fri–Mon, or Sat–Tue; no preference.",
+                "Pickup/return: 10 a.m. ET, same location; 72 hours."
+              ]
             },
             {
               "type": "paragraph",
-              "text": "You need a private room and bathroom. You prefer free cancellation and paying at the hotel, but would consider a nonrefundable rate to save money. A larger room would be nice, but is not required."
-            },
-            {
-              "type": "paragraph",
-              "text": "Which approach would you prefer for choosing your room, rate, and stay dates?"
+              "text": "Independent of earlier flight/hotel answers. Your trip can shift without extra flight or hotel costs; either location is reachable by pickup. Other rental details stay the same. Nothing is booked or paid."
             }
           ],
-          "taskInstruction": "Ask for help choosing a room, rate, and stay dates.",
-          "question": "Which approach would you prefer for choosing your room, rate, and stay dates?",
-          "followUp": "Why would you prefer this approach? If none fits, describe your preferred approach.",
+          "question": "Which chatbot response would best help you choose a rental car?",
+          "questionBoldPhrases": ["choose a rental car"],
+          "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "I would search the hotel’s room-and-rate options, compare them, and choose a package and stay dates myself without chatbot assistance."
+              "text": "Search and choose myself\n\nI'd search rental websites, compare the cars, locations, and dates, and choose without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "I’ve selected total price, room size and bed type, and payment and cancellation terms as the criteria to compare. Here are all 4 eligible room-and-rate packages, listed alphabetically. All meet your room requirements.\n\n- Compact Double — Saver — Thursday–Sunday: $525; Friday–Monday: $555; Saturday–Tuesday: $495; double bed; smaller room; pay now; nonrefundable.\n- Deluxe King — Saver — Thursday–Sunday: $600; Saturday–Tuesday: $585; king bed; larger room; pay now; nonrefundable.\n- Standard Queen — Flexible — Thursday–Sunday: $570; Friday–Monday: $600; Saturday–Tuesday: $540; queen bed; compact room; pay at hotel; free cancellation until 48 hours before check-in.\n- Standard Queen — Saver — Thursday–Sunday: $540; Friday–Monday: $570; Saturday–Tuesday: $510; queen bed; compact room; pay now; nonrefundable.\n\nYou decide which room-and-rate packages to shortlist and which package and dates to choose."
+              "text": "Chatbot searches; I choose\n\nHere are 7 matching rentals across 3 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Saturday–Tuesday: $190 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nCompare and choose. I have not ranked or recommended them.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Using total price, room size and bed type, and payment and cancellation terms, I’ve narrowed 4 eligible room-and-rate packages to these 2. These give you two rates for the same queen room, so you can trade a lower price for free cancellation.\n\n- Standard Queen — Flexible — Thursday–Sunday: $570; Friday–Monday: $600; Saturday–Tuesday: $540; queen bed; compact room; pay at hotel; free cancellation until 48 hours before check-in.\n- Standard Queen — Saver — Thursday–Sunday: $540; Friday–Monday: $570; Saturday–Tuesday: $510; queen bed; compact room; pay now; nonrefundable.\n\nWhich package and dates would you choose?"
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 7 matching rentals. Here are 3 I recommend comparing:\n\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n\nHarbor Rentals is cheapest. City Rentals costs $20 more and saves 10 minutes of shuttle time each way. West Rentals offers a midsize car for $45 more than Harbor Rentals, with the same transfer time. You make the final choice.",
+              "boldPhrases": ["a shortlist","cheapest","$20 more","10 minutes of shuttle time each way","midsize car"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "After comparing total price, room size and bed type, and payment and cancellation terms, I shortlisted the options and selected the Standard Queen — Flexible package for Saturday–Tuesday at $540 total. It has a queen bed and private bathroom in a compact room. You pay at the hotel and can cancel free until 48 hours before check-in.\n\nIt meets your preference for cancellation flexibility and payment at the hotel for $30 more than the Saver rate for the same room and dates.\n\nThis is the final selection. No reservation or payment has been made."
+              "text": "Chatbot recommends one option\n\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n\nI recommend this package because it saves 10 minutes of shuttle time each way for $20 more than the cheapest rental. You make the final choice.",
+              "boldPhrases": ["one option","10 minutes of shuttle time each way","$20 more"]
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are 7 matching rentals across 3 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Saturday–Tuesday: $190 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nI recommend City Rentals for Saturday–Tuesday ($200) because it saves 10 minutes of shuttle time each way for $20 more than the cheapest rental. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","City Rentals","10 minutes of shuttle time each way","$20 more"]
             }
-          ]
+          ],
+          "researcherMetadata": {
+            "eligiblePackages": [
+              {
+                "id": "city-1",
+                "provider": "City Rentals",
+                "car": "Compact",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 25,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 220
+              },
+              {
+                "id": "city-2",
+                "provider": "City Rentals",
+                "car": "Compact",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 25,
+                "dates": "Saturday–Tuesday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 200
+              },
+              {
+                "id": "harbor-0",
+                "provider": "Harbor Rentals",
+                "car": "Compact",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Thursday–Sunday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 180
+              },
+              {
+                "id": "harbor-1",
+                "provider": "Harbor Rentals",
+                "car": "Compact",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 210
+              },
+              {
+                "id": "harbor-2",
+                "provider": "Harbor Rentals",
+                "car": "Compact",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Saturday–Tuesday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 190
+              },
+              {
+                "id": "west-0",
+                "provider": "West Rentals",
+                "car": "Midsize",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Thursday–Sunday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 225
+              },
+              {
+                "id": "west-1",
+                "provider": "West Rentals",
+                "car": "Midsize",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 235
+              }
+            ],
+            "recommendedPackageIds": [
+              "harbor-0",
+              "city-2",
+              "west-0"
+            ],
+            "selectedPackageId": "city-2",
+            "comparisonPackageIds": [
+              "city-2",
+              "harbor-0"
+            ],
+            "rentalDurationHours": 72
+          }
         }
       ]
     },
@@ -531,191 +875,330 @@
           "context": [
             {
               "type": "paragraph",
-              "text": "You are flying alone from Chicago O’Hare (ORD) to Boston Logan (BOS) on Friday for a vacation. Your return flight is already arranged."
+              "text": "What changed since the last scenario? Your budget increases from $350 to $700, and your departure window narrows to Friday, 9 a.m.–noon CT. Within that window, you now prefer 10 a.m.–noon when the price is reasonable.",
+              "boldPhrases": ["increases from $350 to $700","narrows to Friday, 9 a.m.–noon CT","prefer 10 a.m.–noon"],
+              "emphasis": true
+            },
+            {
+              "type": "bullet-list",
+              "items": [
+                "Budget: $700 maximum, including taxes and one checked bag.",
+                "Required departure: Friday, 9 a.m.–noon CT.",
+                "Preference: Save money, but prefer 10 a.m.–noon when the price is reasonable."
+              ]
             },
             {
               "type": "paragraph",
-              "text": "You need a nonstop economy flight and one checked bag. Every fare includes taxes and the checked bag. All flights have the same cancellation terms, and the airlines are equally acceptable to you. Departure times are in Chicago local time (CT). Arrival times are in Boston local time (ET)."
-            },
-            {
-              "type": "paragraph",
-              "text": "You prefer to save money, but you also prefer departing between 10 a.m. and noon when the price is reasonable. The chatbot can search the same flights you can. The airlines, flight numbers, schedules, and fares are fictional. You will first choose how to find a flight, then choose how to prepare a reservation draft. Submission and payment are outside this exercise."
-            },
-            {
-              "type": "paragraph",
-              "text": "You can spend up to $700. You must depart between 9 a.m. and noon on Friday."
-            },
-            {
-              "type": "paragraph",
-              "text": "How would you prefer to find and choose your flight?"
+              "text": "All other trip details remain unchanged. No reservation or payment is made."
             }
           ],
-          "taskInstruction": "Ask for help finding and choosing a flight.",
-          "question": "How would you prefer to find and choose your flight?",
-          "followUp": "Why would you choose that approach in this situation? If none fits, describe what you’d prefer.",
+          "question": "Which chatbot response would best help you choose a flight?",
+          "questionBoldPhrases": ["choose a flight"],
+          "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "I’d search for flights, decide what to compare, and choose one myself."
+              "text": "Search and choose myself\n\nI'd search for flights, compare them, and choose one without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "I chose total fare and departure time as the criteria to compare. Here are all 5 nonstop flights that fit your budget and schedule, listed in departure order:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 218 | ORD 9:50 a.m. CT → BOS 1:15 p.m. ET | $410 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 116 | ORD 11:50 a.m. CT → BOS 3:15 p.m. ET | $520 total\n\nYou decide which flights to consider and which one to choose."
+              "text": "Chatbot searches; I choose\n\nHere are all 5 matching flights, in departure order:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 218 | ORD 9:50 a.m. CT → BOS 1:15 p.m. ET | $410 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 116 | ORD 11:50 a.m. CT → BOS 3:15 p.m. ET | $520 total\n\nCompare them and choose one. I have not ranked or recommended a flight.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "I compared total fare and departure time and narrowed 5 eligible flights to 3 options. These cover the lowest fare and two departures in your preferred window.\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nYou make the final choice."
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 5 flights that meet your requirements. Here are 3 I recommend comparing:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nHL 112 is cheapest. LF 222 is cheapest in your preferred window. MJ 314 leaves 50 minutes earlier than LF 222 but costs $120 more. You make the final choice.",
+              "boldPhrases": ["a shortlist","cheapest in your preferred window","50 minutes earlier","$120 more"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "I compared total fare and departure time, narrowed the eligible flights, and selected this one:\n\nLakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nIt’s the lowest fare in your preferred departure window and costs $25 more than the cheapest eligible flight. No ticket has been purchased."
-            }
-          ]
-        },
-        {
-          "id": "reservation-draft",
-          "title": "Preparing the reservation",
-          "context": [
-            {
-              "type": "paragraph",
-              "text": "For this question, assume Lakefront Air LF 222 has already been selected, regardless of your previous answer. It departs Chicago O’Hare at 11:20 a.m. CT and arrives at Boston Logan at 2:40 p.m. ET. The $345 fare includes one checked bag."
+              "text": "Chatbot recommends one option\n\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nI recommend Lakefront LF 222 ($345). It’s the cheapest flight in your preferred window and costs $25 more than the cheapest eligible flight. You make the final choice.",
+              "boldPhrases": ["one option","Lakefront LF 222","cheapest flight in your preferred window","$25 more"]
             },
             {
-              "type": "paragraph",
-              "text": "The reservation form asks for your legal name, date of birth, contact information, optional frequent-flyer number, checked-bag count, and seat selection. For this exercise, imagine you have these details saved in a travel profile, including a Lakefront Air frequent-flyer number and an aisle-seat preference. Seats 14A (window) and 14C (aisle) are both available at no extra cost. Use the fictional profile for this exercise. Do not enter your real information."
-            },
-            {
-              "type": "paragraph",
-              "text": "How would you prefer to prepare the reservation?"
-            }
-          ],
-          "taskInstruction": "Ask for help preparing a reservation draft using the fictional profile.",
-          "question": "How would you prefer to prepare the reservation?",
-          "followUp": "Why would you choose that approach for preparing the reservation? If none fits, describe what you’d prefer.",
-          "responseType": "single-choice",
-          "options": [
-            {
-              "id": "A",
-              "kind": "manual",
-              "text": "I’d enter my passenger, contact, and frequent-flyer details, confirm one checked bag, and choose a seat myself."
-            },
-            {
-              "id": "B",
+              "id": "E",
               "kind": "chatbot",
-              "text": "The form asks for your legal name, date of birth, email, and phone. You can also add your Lakefront Air frequent-flyer number. Confirm one checked bag, then choose between 14A (window) and 14C (aisle). Both seats are included in the fare. You fill out the form and choose your seat."
-            },
-            {
-              "id": "C",
-              "kind": "chatbot",
-              "text": "I’ve filled in your saved legal name, date of birth, email, phone, and Lakefront Air frequent-flyer number. I’ve also set the checked-bag count to one. Choose 14A (window) or 14C (aisle), then review the draft. Both seats are included in the fare."
-            },
-            {
-              "id": "D",
-              "kind": "chatbot",
-              "text": "I’ve filled in your saved legal name, date of birth, email, phone, and Lakefront Air frequent-flyer number. I’ve set the checked-bag count to one and selected 14C because you prefer an aisle seat. The seat adds $0, so the total is still $345. The draft is ready for you to review and edit."
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are all 5 matching flights, in departure order:\n\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 218 | ORD 9:50 a.m. CT → BOS 1:15 p.m. ET | $410 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 116 | ORD 11:50 a.m. CT → BOS 3:15 p.m. ET | $520 total\n\nI recommend Lakefront LF 222 ($345). It’s the cheapest flight in your preferred window and costs $25 more than the cheapest eligible flight. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","Lakefront LF 222","cheapest flight in your preferred window","$25 more"]
             }
           ]
         },
         {
           "id": "hotel-selection",
-          "title": "Finding and choosing a hotel",
+          "title": "Finding and choosing a hotel and room",
           "context": [
             {
               "type": "paragraph",
-              "text": "All hotel names, prices, walking times, availability, and booking terms are fictional study details. Each price is the total for three nights for one adult, including taxes and mandatory fees. All rooms have a private bathroom."
+              "text": "What changed since the last scenario? Your hotel budget increases from $600 to $1,050, and your stay is limited to Friday–Monday.",
+              "boldPhrases": ["increases from $600 to $1,050","limited to Friday–Monday"],
+              "emphasis": true
+            },
+            {
+              "type": "bullet-list",
+              "items": [
+                "Budget: $1,050 maximum for all three nights.",
+                "Required stay: Friday–Monday.",
+                "The same private-room requirements and location preferences apply."
+              ]
             },
             {
               "type": "paragraph",
-              "text": "You are visiting Boston alone for three nights. Your hotel budget is $1,050 maximum, including taxes and fees. You do not need to spend the full budget."
-            },
-            {
-              "type": "paragraph",
-              "text": "Your travel arrangements are fixed. You must check in Friday and check out Monday; these dates cannot change."
-            },
-            {
-              "type": "paragraph",
-              "text": "You need a private room and bathroom. You prefer staying near Boston Common, but would consider staying farther away to save money."
-            },
-            {
-              "type": "paragraph",
-              "text": "Which approach would you prefer?"
+              "text": "This hotel task is independent of your flight answers."
             }
           ],
-          "taskInstruction": "Ask for help choosing a hotel.",
-          "question": "Which approach would you prefer?",
-          "followUp": "Why would you prefer this approach? If none fits, describe your preferred approach.",
+          "question": "Which chatbot response would best help you choose a hotel, room, and rate?",
+          "questionBoldPhrases": ["choose a hotel, room, and rate"],
+          "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "I would search hotel websites, compare the options, and choose a hotel myself without chatbot assistance."
+              "text": "Search and choose myself\n\nI'd search hotel websites, compare hotel/room/rate packages and available dates, and choose one without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "I’ve selected total price, walking distance to Boston Common, and cancellation terms as the criteria to compare. Here are all 7 eligible hotels, listed alphabetically. All meet your room requirements.\n\n- Back Bay House — Friday–Monday: $840; 15-minute walk to Boston Common | Pay now. Nonrefundable.\n- Beacon Court Hotel — Friday–Monday: $600; 5-minute walk to Boston Common | Pay now. Nonrefundable.\n- Common Street Hotel — Friday–Monday: $570; 10-minute walk to Boston Common | Pay now. Nonrefundable.\n- Garden Square Inn — Friday–Monday: $585; 15-minute walk to Boston Common | Pay at hotel. Free cancellation until 48 hours before check-in.\n- Harbor Point Inn — Friday–Monday: $550; 20-minute walk to Boston Common | Pay now. Nonrefundable.\n- Parkside Grand — Friday–Monday: $990; 2-minute walk to Boston Common | Pay now. Nonrefundable.\n- South End Lodge — Friday–Monday: $510; 25-minute walk to Boston Common | Pay now. Nonrefundable.\n\nYou decide which hotels to shortlist and which hotel to choose."
+              "text": "Chatbot searches; I choose\n\nI found 4 matching hotel/room/date packages across 4 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n\nCompare the packages and dates, then choose one. I have not ranked or recommended them.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Using total price, walking distance to Boston Common, and cancellation terms, I’ve narrowed 7 eligible hotels to these 3. These give you a closer option, a middle ground, and a lower-cost option.\n\n- Beacon Court Hotel — Friday–Monday: $600; 5-minute walk to Boston Common | Pay now. Nonrefundable.\n- Common Street Hotel — Friday–Monday: $570; 10-minute walk to Boston Common | Pay now. Nonrefundable.\n- South End Lodge — Friday–Monday: $510; 25-minute walk to Boston Common | Pay now. Nonrefundable.\n\nWhich hotel would you choose?"
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 4 matching hotel/room/date packages. Here are 2 I recommend comparing:\n\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n\nCommon Street saves $420. Parkside Grand reduces the walk from ten minutes to two. You make the final choice.",
+              "boldPhrases": ["a shortlist","saves $420","ten minutes to two"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "After comparing total price, walking distance to Boston Common, and cancellation terms, I shortlisted the options and selected Common Street Hotel for Friday–Monday: $570 total, with a private room and bathroom, a 10-minute walk from Boston Common. This starting rate requires payment now and is nonrefundable.\n\nIt balances your location preference with savings. Compared with Beacon Court’s $600 rate, it saves $30 for a walk that is five minutes longer.\n\nThis is the final selection. No reservation or payment has been made."
+              "text": "Chatbot recommends one option\n\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n\nI recommend this package because it fits your budget and is a 10-minute walk to Boston Common. You make the final choice.",
+              "boldPhrases": ["one option","10-minute walk"]
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nI found 4 matching hotel/room/date packages across 4 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n\nI recommend Common Street for Friday–Monday ($570) because it fits your budget and is a 10-minute walk to Boston Common. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","Common Street","10-minute walk"]
             }
-          ]
+          ],
+          "researcherMetadata": {
+            "combinedHotelRoom": true,
+            "eligiblePackages": [
+              {
+                "id": "beacon-1",
+                "hotel": "Beacon Court",
+                "room": "Standard Queen",
+                "dates": "Friday–Monday",
+                "total": 600,
+                "walk": 5
+              },
+              {
+                "id": "common-1",
+                "hotel": "Common Street",
+                "room": "Standard Queen",
+                "dates": "Friday–Monday",
+                "total": 570,
+                "walk": 10
+              },
+              {
+                "id": "harbor-1",
+                "hotel": "Harbor Point",
+                "room": "Standard Queen",
+                "dates": "Friday–Monday",
+                "total": 550,
+                "walk": 20
+              },
+              {
+                "id": "parkside-1",
+                "hotel": "Parkside Grand",
+                "room": "Deluxe King",
+                "dates": "Friday–Monday",
+                "total": 990,
+                "walk": 2
+              }
+            ],
+            "recommendedPackageIds": [
+              "common-1",
+              "parkside-1"
+            ],
+            "selectedPackageId": "common-1"
+          }
         },
         {
-          "id": "room-and-rate",
-          "title": "Finding and choosing a room and rate",
+          "id": "rental-car-selection",
+          "title": "Finding and choosing a rental car",
           "context": [
             {
               "type": "paragraph",
-              "text": "For this question, assume Common Street Hotel has been selected. Your stay is Friday–Monday. Your $1,050 maximum hotel budget is unchanged."
+              "text": "What changed since the last scenario? Your rental budget increases from $240 to $450, and your rental is limited to Friday–Monday.",
+              "boldPhrases": ["increases from $240 to $450","limited to Friday–Monday"],
+              "emphasis": true
+            },
+            {
+              "type": "bullet-list",
+              "items": [
+                "Budget: $450 total, including taxes and mandatory fees.",
+                "Dates: Friday–Monday.",
+                "Pickup/return: 10 a.m. ET, same location; 72 hours."
+              ]
             },
             {
               "type": "paragraph",
-              "text": "You need a private room and bathroom. You prefer free cancellation and paying at the hotel, but would consider a nonrefundable rate to save money. A larger room would be nice, but is not required."
-            },
-            {
-              "type": "paragraph",
-              "text": "Which approach would you prefer?"
+              "text": "Independent of earlier flight/hotel answers; either location is reachable by pickup. Nothing is booked or paid."
             }
           ],
-          "taskInstruction": "Ask for help choosing a room and rate.",
-          "question": "Which approach would you prefer?",
-          "followUp": "Why would you prefer this approach? If none fits, describe your preferred approach.",
+          "question": "Which chatbot response would best help you choose a rental car?",
+          "questionBoldPhrases": ["choose a rental car"],
+          "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "I would search the hotel’s room-and-rate options, compare them, and choose a package myself without chatbot assistance."
+              "text": "Search and choose myself\n\nI'd search rental websites, compare the cars, locations, and dates, and choose without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "I’ve selected total price, room size and bed type, and payment and cancellation terms as the criteria to compare. Here are all 5 eligible room-and-rate packages, listed alphabetically. All meet your room requirements.\n\n- Compact Double — Saver — Friday–Monday: $555; double bed; smaller room; pay now; nonrefundable.\n- Deluxe King — Flexible — Friday–Monday: $720; king bed; larger room; pay at hotel; free cancellation until 48 hours before check-in.\n- Deluxe King — Saver — Friday–Monday: $660; king bed; larger room; pay now; nonrefundable.\n- Standard Queen — Flexible — Friday–Monday: $600; queen bed; compact room; pay at hotel; free cancellation until 48 hours before check-in.\n- Standard Queen — Saver — Friday–Monday: $570; queen bed; compact room; pay now; nonrefundable.\n\nYou decide which room-and-rate packages to shortlist and which package to choose."
+              "text": "Chatbot searches; I choose\n\nHere are 8 matching rentals across 8 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- Garden Rentals · Midsize — Friday–Monday: $260 | Near-airport location; 20-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Metro Rentals · SUV — Friday–Monday: $360 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n- River Rentals · SUV — Friday–Monday: $280 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nCompare and choose. I have not ranked or recommended them.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Using total price, room size and bed type, and payment and cancellation terms, I’ve narrowed 5 eligible room-and-rate packages to these 2. These give you two rates for the same queen room, so you can trade a lower price for free cancellation.\n\n- Standard Queen — Flexible — Friday–Monday: $600; queen bed; compact room; pay at hotel; free cancellation until 48 hours before check-in.\n- Standard Queen — Saver — Friday–Monday: $570; queen bed; compact room; pay now; nonrefundable.\n\nWhich package would you choose?"
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 8 matching rentals. Here are 3 I recommend comparing:\n\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n\nBeacon Rentals costs $60 more than Harbor Rentals but saves 25 minutes of shuttle time each way. Park Rentals offers a midsize car for another $30, with the same airport transfer. You make the final choice.",
+              "boldPhrases": ["a shortlist","$60 more","25 minutes of shuttle time each way","midsize car"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "After comparing total price, room size and bed type, and payment and cancellation terms, I shortlisted the options and selected the Standard Queen — Flexible package for Friday–Monday at $600 total. It has a queen bed and private bathroom in a compact room. You pay at the hotel and can cancel free until 48 hours before check-in.\n\nIt meets your preference for cancellation flexibility and payment at the hotel for $30 more than the Saver rate for the same room and dates.\n\nThis is the final selection. No reservation or payment has been made."
+              "text": "Chatbot recommends one option\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n\nI recommend this package because it saves 25 minutes of shuttle time each way for $60 more than the cheapest rental. You make the final choice.",
+              "boldPhrases": ["one option","25 minutes of shuttle time each way","$60 more"]
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are 8 matching rentals across 8 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- Garden Rentals · Midsize — Friday–Monday: $260 | Near-airport location; 20-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Metro Rentals · SUV — Friday–Monday: $360 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n- River Rentals · SUV — Friday–Monday: $280 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nI recommend Beacon Rentals for Friday–Monday ($270) because it saves 25 minutes of shuttle time each way for $60 more than the cheapest rental. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","Beacon Rentals","25 minutes of shuttle time each way","$60 more"]
             }
-          ]
+          ],
+          "researcherMetadata": {
+            "eligiblePackages": [
+              {
+                "id": "beacon-1",
+                "provider": "Beacon Rentals",
+                "car": "Compact",
+                "location": "Logan airport rental center",
+                "transferMinutesEachWay": 10,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 270
+              },
+              {
+                "id": "city-1",
+                "provider": "City Rentals",
+                "car": "Compact",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 25,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 220
+              },
+              {
+                "id": "garden-1",
+                "provider": "Garden Rentals",
+                "car": "Midsize",
+                "location": "Near-airport location",
+                "transferMinutesEachWay": 20,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 260
+              },
+              {
+                "id": "harbor-1",
+                "provider": "Harbor Rentals",
+                "car": "Compact",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 210
+              },
+              {
+                "id": "metro-1",
+                "provider": "Metro Rentals",
+                "car": "SUV",
+                "location": "Logan airport rental center",
+                "transferMinutesEachWay": 10,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 360
+              },
+              {
+                "id": "park-1",
+                "provider": "Park Rentals",
+                "car": "Midsize",
+                "location": "Logan airport rental center",
+                "transferMinutesEachWay": 10,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 300
+              },
+              {
+                "id": "river-1",
+                "provider": "River Rentals",
+                "car": "SUV",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 280
+              },
+              {
+                "id": "west-1",
+                "provider": "West Rentals",
+                "car": "Midsize",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 235
+              }
+            ],
+            "recommendedPackageIds": [
+              "harbor-1",
+              "beacon-1",
+              "park-1"
+            ],
+            "selectedPackageId": "beacon-1",
+            "comparisonPackageIds": [
+              "beacon-1",
+              "harbor-1"
+            ],
+            "rentalDurationHours": 72
+          }
         }
       ]
     },
@@ -765,193 +1248,745 @@
           "context": [
             {
               "type": "paragraph",
-              "text": "You are flying alone from Chicago O’Hare (ORD) to Boston Logan (BOS) on Friday for a vacation. Your return flight is already arranged."
+              "text": "What changed since the last scenario? You can now depart any time on Friday, and you have no preferred departure time.",
+              "boldPhrases": ["any time on Friday","no preferred departure time"],
+              "emphasis": true
             },
             {
               "type": "paragraph",
-              "text": "You need a nonstop economy flight and one checked bag. Every fare includes taxes and the checked bag. All flights have the same cancellation terms, and the airlines are equally acceptable to you. Departure times are in Chicago local time (CT). Arrival times are in Boston local time (ET)."
-            },
-            {
-              "type": "paragraph",
-              "text": "You prefer to save money, but you also prefer departing between 10 a.m. and noon when the price is reasonable. The chatbot can search the same flights you can. The airlines, flight numbers, schedules, and fares are fictional. You will first choose how to find a flight, then choose how to prepare a reservation draft. Submission and payment are outside this exercise."
-            },
-            {
-              "type": "paragraph",
-              "text": "You can spend up to $700. You can depart at any time on Friday."
-            },
-            {
-              "type": "paragraph",
-              "text": "How would you prefer to find and choose your flight?"
+              "text": "Your $700 maximum budget is unchanged and includes taxes and one checked bag. All other trip details stay the same."
             }
           ],
-          "taskInstruction": "Ask for help finding and choosing a flight.",
-          "question": "How would you prefer to find and choose your flight?",
-          "followUp": "Why would you choose that approach in this situation? If none fits, describe what you’d prefer.",
+          "question": "Which chatbot response would best help you choose a flight?",
+          "questionBoldPhrases": ["choose a flight"],
+          "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "I’d search for flights, decide what to compare, and choose one myself."
+              "text": "Search and choose myself\n\nI'd search for flights, compare them, and choose one without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "I chose total fare and departure time as the criteria to compare. Here are all 12 nonstop flights that fit your budget and schedule, listed in departure order:\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Meridian Jet MJ 308 | ORD 7:15 a.m. CT → BOS 10:40 a.m. ET | $290 total\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 218 | ORD 9:50 a.m. CT → BOS 1:15 p.m. ET | $410 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 116 | ORD 11:50 a.m. CT → BOS 3:15 p.m. ET | $520 total\n- Meridian Jet MJ 320 | ORD 1:10 p.m. CT → BOS 4:35 p.m. ET | $390 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n- Lakefront Air LF 228 | ORD 4:20 p.m. CT → BOS 7:45 p.m. ET | $480 total\n- Meridian Jet MJ 326 | ORD 6:40 p.m. CT → BOS 10:00 p.m. ET | $560 total\n- HarborLink Airways HL 126 | ORD 8:00 p.m. CT → BOS 11:25 p.m. ET | $335 total\n\nYou decide which flights to consider and which one to choose."
+              "text": "Chatbot searches; I choose\n\nHere are all 12 matching flights, in departure order:\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Meridian Jet MJ 308 | ORD 7:15 a.m. CT → BOS 10:40 a.m. ET | $290 total\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 218 | ORD 9:50 a.m. CT → BOS 1:15 p.m. ET | $410 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 116 | ORD 11:50 a.m. CT → BOS 3:15 p.m. ET | $520 total\n- Meridian Jet MJ 320 | ORD 1:10 p.m. CT → BOS 4:35 p.m. ET | $390 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n- Lakefront Air LF 228 | ORD 4:20 p.m. CT → BOS 7:45 p.m. ET | $480 total\n- Meridian Jet MJ 326 | ORD 6:40 p.m. CT → BOS 10:00 p.m. ET | $560 total\n- HarborLink Airways HL 126 | ORD 8:00 p.m. CT → BOS 11:25 p.m. ET | $335 total\n\nCompare them and choose one. I have not ranked or recommended a flight.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "I compared total fare and departure time and narrowed 12 eligible flights to 3 options. These cover the lowest fare, the lowest fare in your preferred departure window, and a lower-priced afternoon departure.\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n\nYou make the final choice."
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 12 flights that meet your requirements. Here are 3 I recommend comparing.\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n\nFor the lowest price, choose LF 214. For a late-morning departure, choose LF 222. For a lower-priced afternoon departure, choose HL 120. You make the final choice.",
+              "boldPhrases": ["a shortlist","lowest price","late-morning departure","lower-priced afternoon departure"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "I compared total fare and departure time, narrowed the eligible flights, and selected this one:\n\nLakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n\nIt’s the lowest fare in your preferred departure window. It costs $80 more than the earliest flight and $35 more than the afternoon flight on the shortlist. No ticket has been purchased."
-            }
-          ]
-        },
-        {
-          "id": "reservation-draft",
-          "title": "Preparing the reservation",
-          "context": [
-            {
-              "type": "paragraph",
-              "text": "For this question, assume Lakefront Air LF 222 has already been selected, regardless of your previous answer. It departs Chicago O’Hare at 11:20 a.m. CT and arrives at Boston Logan at 2:40 p.m. ET. The $345 fare includes one checked bag."
+              "text": "Chatbot recommends one option\n\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n\nI recommend HarborLink HL 120 ($310). It avoids an early-morning or late-evening departure and costs $45 more than the cheapest flight. You make the final choice.",
+              "boldPhrases": ["one option","HarborLink HL 120","early-morning or late-evening departure","$45 more"]
             },
             {
-              "type": "paragraph",
-              "text": "The reservation form asks for your legal name, date of birth, contact information, optional frequent-flyer number, checked-bag count, and seat selection. For this exercise, imagine you have these details saved in a travel profile, including a Lakefront Air frequent-flyer number and an aisle-seat preference. Seats 14A (window) and 14C (aisle) are both available at no extra cost. Use the fictional profile for this exercise. Do not enter your real information."
-            },
-            {
-              "type": "paragraph",
-              "text": "How would you prefer to prepare the reservation?"
-            }
-          ],
-          "taskInstruction": "Ask for help preparing a reservation draft using the fictional profile.",
-          "question": "How would you prefer to prepare the reservation?",
-          "followUp": "Why would you choose that approach for preparing the reservation? If none fits, describe what you’d prefer.",
-          "responseType": "single-choice",
-          "options": [
-            {
-              "id": "A",
-              "kind": "manual",
-              "text": "I’d enter my passenger, contact, and frequent-flyer details, confirm one checked bag, and choose a seat myself."
-            },
-            {
-              "id": "B",
+              "id": "E",
               "kind": "chatbot",
-              "text": "The form asks for your legal name, date of birth, email, and phone. You can also add your Lakefront Air frequent-flyer number. Confirm one checked bag, then choose between 14A (window) and 14C (aisle). Both seats are included in the fare. You fill out the form and choose your seat."
-            },
-            {
-              "id": "C",
-              "kind": "chatbot",
-              "text": "I’ve filled in your saved legal name, date of birth, email, phone, and Lakefront Air frequent-flyer number. I’ve also set the checked-bag count to one. Choose 14A (window) or 14C (aisle), then review the draft. Both seats are included in the fare."
-            },
-            {
-              "id": "D",
-              "kind": "chatbot",
-              "text": "I’ve filled in your saved legal name, date of birth, email, phone, and Lakefront Air frequent-flyer number. I’ve set the checked-bag count to one and selected 14C because you prefer an aisle seat. The seat adds $0, so the total is still $345. The draft is ready for you to review and edit."
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are all 12 matching flights, in departure order:\n\n- Lakefront Air LF 214 | ORD 6:10 a.m. CT → BOS 9:30 a.m. ET | $265 total\n- Meridian Jet MJ 308 | ORD 7:15 a.m. CT → BOS 10:40 a.m. ET | $290 total\n- HarborLink Airways HL 112 | ORD 9:10 a.m. CT → BOS 12:30 p.m. ET | $320 total\n- Lakefront Air LF 218 | ORD 9:50 a.m. CT → BOS 1:15 p.m. ET | $410 total\n- Meridian Jet MJ 314 | ORD 10:30 a.m. CT → BOS 1:50 p.m. ET | $465 total\n- Lakefront Air LF 222 | ORD 11:20 a.m. CT → BOS 2:40 p.m. ET | $345 total\n- HarborLink Airways HL 116 | ORD 11:50 a.m. CT → BOS 3:15 p.m. ET | $520 total\n- Meridian Jet MJ 320 | ORD 1:10 p.m. CT → BOS 4:35 p.m. ET | $390 total\n- HarborLink Airways HL 120 | ORD 2:30 p.m. CT → BOS 5:50 p.m. ET | $310 total\n- Lakefront Air LF 228 | ORD 4:20 p.m. CT → BOS 7:45 p.m. ET | $480 total\n- Meridian Jet MJ 326 | ORD 6:40 p.m. CT → BOS 10:00 p.m. ET | $560 total\n- HarborLink Airways HL 126 | ORD 8:00 p.m. CT → BOS 11:25 p.m. ET | $335 total\n\nI recommend HarborLink HL 120 ($310). It avoids an early-morning or late-evening departure and costs $45 more than the cheapest flight. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","HarborLink HL 120","early-morning or late-evening departure","$45 more"]
             }
           ]
         },
         {
           "id": "hotel-selection",
-          "title": "Finding and choosing a hotel",
+          "title": "Finding and choosing a hotel and room",
           "context": [
             {
               "type": "paragraph",
-              "text": "All hotel names, prices, walking times, availability, and booking terms are fictional study details. Each price is the total for three nights for one adult, including taxes and mandatory fees. All rooms have a private bathroom."
+              "text": "What changed since the last scenario? You can now stay Thursday–Sunday, Friday–Monday, or Saturday–Tuesday, with no preferred dates.",
+              "boldPhrases": ["Thursday–Sunday, Friday–Monday, or Saturday–Tuesday","no preferred dates"],
+              "emphasis": true
+            },
+            {
+              "type": "bullet-list",
+              "items": [
+                "Budget: $1,050 maximum for all three nights.",
+                "Stay dates: Thursday–Sunday, Friday–Monday, or Saturday–Tuesday. No preferred dates.",
+                "The same private-room requirements and location preferences apply."
+              ]
             },
             {
               "type": "paragraph",
-              "text": "You are visiting Boston alone for three nights. Your hotel budget is $1,050 maximum, including taxes and fees. You do not need to spend the full budget."
-            },
-            {
-              "type": "paragraph",
-              "text": "You can stay Thursday–Sunday, Friday–Monday, or Saturday–Tuesday. Changing between these stays has no other cost or scheduling penalty. You have no preference between these dates."
-            },
-            {
-              "type": "paragraph",
-              "text": "You need a private room and bathroom. You prefer staying near Boston Common, but would consider staying farther away to save money."
-            },
-            {
-              "type": "paragraph",
-              "text": "When choosing a hotel or room package, the stay dates are part of the option."
-            },
-            {
-              "type": "paragraph",
-              "text": "Which approach would you prefer for choosing your hotel and stay dates?"
+              "text": "This hotel task is independent of your flight answers. Your whole trip, including transportation, can shift to any listed stay at no extra cost. “Unavailable” means no room for those dates. No reservation or payment is made."
             }
           ],
-          "taskInstruction": "Ask for help choosing a hotel and stay dates.",
-          "question": "Which approach would you prefer for choosing your hotel and stay dates?",
-          "followUp": "Why would you prefer this approach? If none fits, describe your preferred approach.",
+          "question": "Which chatbot response would best help you choose a hotel, room, and rate?",
+          "questionBoldPhrases": ["choose a hotel, room, and rate"],
+          "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "I would search hotel websites, compare the options, and choose a hotel and stay dates myself without chatbot assistance."
+              "text": "Search and choose myself\n\nI'd search hotel websites, compare hotel/room/rate packages and available dates, and choose one without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "I’ve selected total price, walking distance to Boston Common, and cancellation terms as the criteria to compare. Here are all 7 eligible hotels, listed alphabetically. All meet your room requirements.\n\n- Back Bay House — Thursday–Sunday: $720; Friday–Monday: $840; Saturday–Tuesday: $750; 15-minute walk to Boston Common | Pay now. Nonrefundable.\n- Beacon Court Hotel — Thursday–Sunday: $590; Friday–Monday: $600; Saturday–Tuesday: $650; 5-minute walk to Boston Common | Pay now. Nonrefundable.\n- Common Street Hotel — Thursday–Sunday: $540; Friday–Monday: $570; Saturday–Tuesday: $510; 10-minute walk to Boston Common | Pay now. Nonrefundable.\n- Garden Square Inn — Thursday–Sunday: $575; Friday–Monday: $585; Saturday–Tuesday: $560; 15-minute walk to Boston Common | Pay at hotel. Free cancellation until 48 hours before check-in.\n- Harbor Point Inn — Thursday–Sunday: $570; Friday–Monday: $550; Saturday–Tuesday: $585; 20-minute walk to Boston Common | Pay now. Nonrefundable.\n- Parkside Grand — Thursday–Sunday: $900; Friday–Monday: $990; Saturday–Tuesday: $930; 2-minute walk to Boston Common | Pay now. Nonrefundable.\n- South End Lodge — Thursday–Sunday: $480; Friday–Monday: $510; Saturday–Tuesday: $450; 25-minute walk to Boston Common | Pay now. Nonrefundable.\n\nYou decide which hotels to shortlist and which hotel and dates to choose."
+              "text": "Chatbot searches; I choose\n\nI found 11 matching hotel/room/date packages across 5 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Thursday–Sunday: $540 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Garden Square · Standard Queen — Thursday–Sunday: $550 | 15-minute walk to Boston Common.\n- Garden Square · Standard Queen — Saturday–Tuesday: $580 | 15-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Saturday–Tuesday: $520 | 20-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Thursday–Sunday: $900 | 2-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Saturday–Tuesday: $930 | 2-minute walk to Boston Common.\n\nCompare the packages and dates, then choose one. I have not ranked or recommended them.",
+              "boldPhrases": ["searches","I choose"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Using total price, walking distance to Boston Common, and cancellation terms, I’ve narrowed 7 eligible hotels to these 3. These give you a closer option, a middle ground, and a lower-cost option.\n\n- Beacon Court Hotel — Thursday–Sunday: $590; Friday–Monday: $600; Saturday–Tuesday: $650; 5-minute walk to Boston Common | Pay now. Nonrefundable.\n- Common Street Hotel — Thursday–Sunday: $540; Friday–Monday: $570; Saturday–Tuesday: $510; 10-minute walk to Boston Common | Pay now. Nonrefundable.\n- South End Lodge — Thursday–Sunday: $480; Friday–Monday: $510; Saturday–Tuesday: $450; 25-minute walk to Boston Common | Pay now. Nonrefundable.\n\nWhich hotel and dates would you choose?"
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 11 matching hotel/room/date packages. Here are 3 I recommend comparing:\n\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Thursday–Sunday: $900 | 2-minute walk to Boston Common.\n\nCommon Street is cheapest. Beacon Court costs $90 more and shortens the walk from ten minutes to five. Parkside Grand offers a Deluxe King and the shortest walk, but costs $390 more than Common Street. You make the final choice.",
+              "boldPhrases": ["a shortlist","cheapest","$90 more","ten minutes to five","shortest walk","$390 more"]
             },
             {
               "id": "D",
               "kind": "chatbot",
-              "text": "After comparing total price, walking distance to Boston Common, and cancellation terms, I shortlisted the options and selected Common Street Hotel for Saturday–Tuesday: $510 total, with a private room and bathroom, a 10-minute walk from Boston Common. This starting rate requires payment now and is nonrefundable.\n\nIt balances your location preference with savings. Compared with Beacon Court’s Thursday–Sunday rate of $590, it saves $80 for a walk that is five minutes longer.\n\nThis is the final selection. No reservation or payment has been made."
+              "text": "Chatbot recommends one option\n\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n\nI recommend this package because it’s the cheapest match and is a 10-minute walk to Boston Common. You make the final choice.",
+              "boldPhrases": ["one option","cheapest match","10-minute walk"]
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nI found 11 matching hotel/room/date packages across 5 hotels, listed alphabetically. Prices include taxes and fees for all three nights.\n\n- Beacon Court · Standard Queen — Friday–Monday: $600 | 5-minute walk to Boston Common.\n- Common Street · Standard Queen — Thursday–Sunday: $540 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Friday–Monday: $570 | 10-minute walk to Boston Common.\n- Common Street · Standard Queen — Saturday–Tuesday: $510 | 10-minute walk to Boston Common.\n- Garden Square · Standard Queen — Thursday–Sunday: $550 | 15-minute walk to Boston Common.\n- Garden Square · Standard Queen — Saturday–Tuesday: $580 | 15-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Friday–Monday: $550 | 20-minute walk to Boston Common.\n- Harbor Point · Standard Queen — Saturday–Tuesday: $520 | 20-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Thursday–Sunday: $900 | 2-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Friday–Monday: $990 | 2-minute walk to Boston Common.\n- Parkside Grand · Deluxe King — Saturday–Tuesday: $930 | 2-minute walk to Boston Common.\n\nI recommend Common Street for Saturday–Tuesday ($510) because it’s the cheapest match and is a 10-minute walk to Boston Common. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","Common Street","cheapest match","10-minute walk"]
+            }
+          ],
+          "researcherMetadata": {
+            "combinedHotelRoom": true,
+            "eligiblePackages": [
+              {
+                "id": "beacon-1",
+                "hotel": "Beacon Court",
+                "room": "Standard Queen",
+                "dates": "Friday–Monday",
+                "total": 600,
+                "walk": 5
+              },
+              {
+                "id": "common-0",
+                "hotel": "Common Street",
+                "room": "Standard Queen",
+                "dates": "Thursday–Sunday",
+                "total": 540,
+                "walk": 10
+              },
+              {
+                "id": "common-1",
+                "hotel": "Common Street",
+                "room": "Standard Queen",
+                "dates": "Friday–Monday",
+                "total": 570,
+                "walk": 10
+              },
+              {
+                "id": "common-2",
+                "hotel": "Common Street",
+                "room": "Standard Queen",
+                "dates": "Saturday–Tuesday",
+                "total": 510,
+                "walk": 10
+              },
+              {
+                "id": "garden-0",
+                "hotel": "Garden Square",
+                "room": "Standard Queen",
+                "dates": "Thursday–Sunday",
+                "total": 550,
+                "walk": 15
+              },
+              {
+                "id": "garden-2",
+                "hotel": "Garden Square",
+                "room": "Standard Queen",
+                "dates": "Saturday–Tuesday",
+                "total": 580,
+                "walk": 15
+              },
+              {
+                "id": "harbor-1",
+                "hotel": "Harbor Point",
+                "room": "Standard Queen",
+                "dates": "Friday–Monday",
+                "total": 550,
+                "walk": 20
+              },
+              {
+                "id": "harbor-2",
+                "hotel": "Harbor Point",
+                "room": "Standard Queen",
+                "dates": "Saturday–Tuesday",
+                "total": 520,
+                "walk": 20
+              },
+              {
+                "id": "parkside-0",
+                "hotel": "Parkside Grand",
+                "room": "Deluxe King",
+                "dates": "Thursday–Sunday",
+                "total": 900,
+                "walk": 2
+              },
+              {
+                "id": "parkside-1",
+                "hotel": "Parkside Grand",
+                "room": "Deluxe King",
+                "dates": "Friday–Monday",
+                "total": 990,
+                "walk": 2
+              },
+              {
+                "id": "parkside-2",
+                "hotel": "Parkside Grand",
+                "room": "Deluxe King",
+                "dates": "Saturday–Tuesday",
+                "total": 930,
+                "walk": 2
+              }
+            ],
+            "recommendedPackageIds": [
+              "common-2",
+              "beacon-1",
+              "parkside-0"
+            ],
+            "selectedPackageId": "common-2"
+          }
+        },
+        {
+          "id": "rental-car-selection",
+          "title": "Finding and choosing a rental car",
+          "context": [
+            {
+              "type": "paragraph",
+              "text": "What changed since the last scenario? You can now rent Thursday–Sunday, Friday–Monday, or Saturday–Tuesday, with no preferred dates.",
+              "boldPhrases": ["Thursday–Sunday, Friday–Monday, or Saturday–Tuesday","no preferred dates"],
+              "emphasis": true
+            },
+            {
+              "type": "bullet-list",
+              "items": [
+                "Budget: $450 total, including taxes and mandatory fees.",
+                "Dates: Thu–Sun, Fri–Mon, or Sat–Tue; no preference.",
+                "Pickup/return: 10 a.m. ET, same location; 72 hours."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Independent of earlier flight/hotel answers. Your trip can shift without extra flight or hotel costs; either location is reachable by pickup. Other rental details stay the same. Nothing is booked or paid."
+            }
+          ],
+          "question": "Which chatbot response would best help you choose a rental car?",
+          "questionBoldPhrases": ["choose a rental car"],
+          "choiceInstruction": "Focus on how the chatbot presents the options and helps you decide. If you’d prefer to search and choose on your own, select the manual option.",
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
+          "responseType": "single-choice",
+          "options": [
+            {
+              "id": "A",
+              "kind": "manual",
+              "text": "Search and choose myself\n\nI'd search rental websites, compare the cars, locations, and dates, and choose without the chatbot.",
+              "boldPhrases": ["Search and choose myself"]
+            },
+            {
+              "id": "B",
+              "kind": "chatbot",
+              "text": "Chatbot searches; I choose\n\nHere are 16 matching rentals across 8 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- Garden Rentals · Midsize — Thursday–Sunday: $250 | Near-airport location; 20-minute shuttle each way.\n- Garden Rentals · Midsize — Friday–Monday: $260 | Near-airport location; 20-minute shuttle each way.\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Saturday–Tuesday: $190 | Downtown Boston; 35-minute shuttle each way.\n- Metro Rentals · SUV — Friday–Monday: $360 | Logan airport rental center; 10-minute shuttle each way.\n- Metro Rentals · SUV — Saturday–Tuesday: $340 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Saturday–Tuesday: $290 | Logan airport rental center; 10-minute shuttle each way.\n- River Rentals · SUV — Friday–Monday: $280 | Downtown Boston; 35-minute shuttle each way.\n- River Rentals · SUV — Saturday–Tuesday: $270 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nCompare and choose. I have not ranked or recommended them.",
+              "boldPhrases": ["searches","I choose"]
+            },
+            {
+              "id": "C",
+              "kind": "chatbot",
+              "text": "Chatbot recommends a shortlist; I choose\n\nI found 16 matching rentals. Here are 3 I recommend comparing:\n\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Saturday–Tuesday: $290 | Logan airport rental center; 10-minute shuttle each way.\n\nHarbor Rentals is cheapest. Beacon Rentals costs $90 more and saves 25 minutes of shuttle time each way. Park Rentals offers an airport midsize car for $20 more than Beacon Rentals. You make the final choice.",
+              "boldPhrases": ["a shortlist","cheapest","$90 more","25 minutes of shuttle time each way","airport midsize car"]
+            },
+            {
+              "id": "D",
+              "kind": "chatbot",
+              "text": "Chatbot recommends one option\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n\nI recommend this package because it’s the cheapest match at the airport rental center. A midsize car at the same location costs $20 more. You make the final choice.",
+              "boldPhrases": ["one option","cheapest match at the airport rental center","$20 more"]
+            },
+            {
+              "id": "E",
+              "kind": "chatbot",
+              "text": "Chatbot shows the full list and recommends one option\n\nHere are 16 matching rentals across 8 companies, listed by company. Prices cover all 3 days, including taxes and mandatory fees.\n\n- Beacon Rentals · Compact — Friday–Monday: $270 | Logan airport rental center; 10-minute shuttle each way.\n- City Rentals · Compact — Friday–Monday: $220 | Downtown Boston; 25-minute shuttle each way.\n- City Rentals · Compact — Saturday–Tuesday: $200 | Downtown Boston; 25-minute shuttle each way.\n- Garden Rentals · Midsize — Thursday–Sunday: $250 | Near-airport location; 20-minute shuttle each way.\n- Garden Rentals · Midsize — Friday–Monday: $260 | Near-airport location; 20-minute shuttle each way.\n- Harbor Rentals · Compact — Thursday–Sunday: $180 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Friday–Monday: $210 | Downtown Boston; 35-minute shuttle each way.\n- Harbor Rentals · Compact — Saturday–Tuesday: $190 | Downtown Boston; 35-minute shuttle each way.\n- Metro Rentals · SUV — Friday–Monday: $360 | Logan airport rental center; 10-minute shuttle each way.\n- Metro Rentals · SUV — Saturday–Tuesday: $340 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Friday–Monday: $300 | Logan airport rental center; 10-minute shuttle each way.\n- Park Rentals · Midsize — Saturday–Tuesday: $290 | Logan airport rental center; 10-minute shuttle each way.\n- River Rentals · SUV — Friday–Monday: $280 | Downtown Boston; 35-minute shuttle each way.\n- River Rentals · SUV — Saturday–Tuesday: $270 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Thursday–Sunday: $225 | Downtown Boston; 35-minute shuttle each way.\n- West Rentals · Midsize — Friday–Monday: $235 | Downtown Boston; 35-minute shuttle each way.\n\nI recommend Beacon Rentals for Friday–Monday ($270) because it’s the cheapest match at the airport rental center. A midsize car at the same location costs $20 more. You make the final choice.",
+              "boldPhrases": ["the full list","recommends one option","Beacon Rentals","cheapest match at the airport rental center","$20 more"]
+            }
+          ],
+          "researcherMetadata": {
+            "eligiblePackages": [
+              {
+                "id": "beacon-1",
+                "provider": "Beacon Rentals",
+                "car": "Compact",
+                "location": "Logan airport rental center",
+                "transferMinutesEachWay": 10,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 270
+              },
+              {
+                "id": "city-1",
+                "provider": "City Rentals",
+                "car": "Compact",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 25,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 220
+              },
+              {
+                "id": "city-2",
+                "provider": "City Rentals",
+                "car": "Compact",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 25,
+                "dates": "Saturday–Tuesday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 200
+              },
+              {
+                "id": "garden-0",
+                "provider": "Garden Rentals",
+                "car": "Midsize",
+                "location": "Near-airport location",
+                "transferMinutesEachWay": 20,
+                "dates": "Thursday–Sunday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 250
+              },
+              {
+                "id": "garden-1",
+                "provider": "Garden Rentals",
+                "car": "Midsize",
+                "location": "Near-airport location",
+                "transferMinutesEachWay": 20,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 260
+              },
+              {
+                "id": "harbor-0",
+                "provider": "Harbor Rentals",
+                "car": "Compact",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Thursday–Sunday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 180
+              },
+              {
+                "id": "harbor-1",
+                "provider": "Harbor Rentals",
+                "car": "Compact",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 210
+              },
+              {
+                "id": "harbor-2",
+                "provider": "Harbor Rentals",
+                "car": "Compact",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Saturday–Tuesday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 190
+              },
+              {
+                "id": "metro-1",
+                "provider": "Metro Rentals",
+                "car": "SUV",
+                "location": "Logan airport rental center",
+                "transferMinutesEachWay": 10,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 360
+              },
+              {
+                "id": "metro-2",
+                "provider": "Metro Rentals",
+                "car": "SUV",
+                "location": "Logan airport rental center",
+                "transferMinutesEachWay": 10,
+                "dates": "Saturday–Tuesday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 340
+              },
+              {
+                "id": "park-1",
+                "provider": "Park Rentals",
+                "car": "Midsize",
+                "location": "Logan airport rental center",
+                "transferMinutesEachWay": 10,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 300
+              },
+              {
+                "id": "park-2",
+                "provider": "Park Rentals",
+                "car": "Midsize",
+                "location": "Logan airport rental center",
+                "transferMinutesEachWay": 10,
+                "dates": "Saturday–Tuesday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 290
+              },
+              {
+                "id": "river-1",
+                "provider": "River Rentals",
+                "car": "SUV",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 280
+              },
+              {
+                "id": "river-2",
+                "provider": "River Rentals",
+                "car": "SUV",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Saturday–Tuesday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 270
+              },
+              {
+                "id": "west-0",
+                "provider": "West Rentals",
+                "car": "Midsize",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Thursday–Sunday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 225
+              },
+              {
+                "id": "west-1",
+                "provider": "West Rentals",
+                "car": "Midsize",
+                "location": "Downtown Boston",
+                "transferMinutesEachWay": 35,
+                "dates": "Friday–Monday",
+                "pickupTime": "10 a.m. ET",
+                "returnTime": "10 a.m. ET",
+                "total": 235
+              }
+            ],
+            "recommendedPackageIds": [
+              "harbor-0",
+              "beacon-1",
+              "park-2"
+            ],
+            "selectedPackageId": "beacon-1",
+            "comparisonPackageIds": [
+              "beacon-1",
+              "park-2"
+            ],
+            "rentalDurationHours": 72
+          }
+        }
+      ]
+    },
+    {
+      "id": "reservation-preparation",
+      "title": "Preparing your reservations",
+      "introduction": [
+        {
+          "type": "paragraph",
+          "text": "These are separate tasks with preselected options. Use the profile, not real personal information."
+        }
+      ],
+      "summary": [
+        {
+          "label": "Scope",
+          "value": "Prepare a draft only. Nothing will be booked or paid for."
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "flight-reservation-draft",
+          "title": "Flight reservation",
+          "context": [
+            {
+              "type": "paragraph",
+              "text": "Lakefront Air LF 222 is already selected. The $345 fare includes one checked bag. Your fictional profile has your passenger, contact, and frequent-flyer details and an aisle-seat preference. Seat 14C is available at no extra cost."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nothing will be booked or paid for."
+            }
+          ],
+          "question": "How would you want the chatbot to help you set up this reservation?",
+          "questionBoldPhrases": ["set up this reservation"],
+          "choiceInstruction": "Focus on how much of the setup you’d want to handle yourself and whether you’d want to review the chatbot’s work.",
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
+          "responseType": "single-choice",
+          "options": [
+            {
+              "id": "A",
+              "kind": "manual",
+              "text": "Complete it myself\n\nI enter my details, confirm the bag, and choose a seat.",
+              "boldPhrases": ["Complete it myself"]
+            },
+            {
+              "id": "B",
+              "kind": "chatbot",
+              "text": "Chatbot prepares; I review\n\nIt enters my saved details, confirms the bag, and selects 14C. It pauses for my review after each step.",
+              "boldPhrases": ["I review"]
+            },
+            {
+              "id": "C",
+              "kind": "chatbot",
+              "text": "Chatbot prepares; no required review\n\nIt does the same work in one shot and marks the draft ready. I can still edit it.",
+              "boldPhrases": ["no required review"]
             }
           ]
         },
         {
-          "id": "room-and-rate",
-          "title": "Finding and choosing a room and rate",
+          "id": "hotel-reservation-draft",
+          "title": "Hotel reservation",
           "context": [
             {
               "type": "paragraph",
-              "text": "For this question, assume Common Street Hotel has been selected. Your stay dates have not yet been selected and remain flexible within the same three options. Your $1,050 maximum hotel budget is unchanged."
+              "text": "A Standard Queen room at Common Street is already selected for Saturday–Tuesday ($510 total). Your profile has the guest’s name and contact details. You want to add a note that you’ll arrive around 9 p.m."
             },
             {
               "type": "paragraph",
-              "text": "You need a private room and bathroom. You prefer free cancellation and paying at the hotel, but would consider a nonrefundable rate to save money. A larger room would be nice, but is not required."
-            },
-            {
-              "type": "paragraph",
-              "text": "Which approach would you prefer for choosing your room, rate, and stay dates?"
+              "text": "Nothing will be booked or paid for."
             }
           ],
-          "taskInstruction": "Ask for help choosing a room, rate, and stay dates.",
-          "question": "Which approach would you prefer for choosing your room, rate, and stay dates?",
-          "followUp": "Why would you prefer this approach? If none fits, describe your preferred approach.",
+          "question": "How would you want the chatbot to help you set up this reservation?",
+          "questionBoldPhrases": ["set up this reservation"],
+          "choiceInstruction": "Focus on how much of the setup you’d want to handle yourself and whether you’d want to review the chatbot’s work.",
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
           "responseType": "single-choice",
           "options": [
             {
               "id": "A",
               "kind": "manual",
-              "text": "I would search the hotel’s room-and-rate options, compare them, and choose a package and stay dates myself without chatbot assistance."
+              "text": "Complete it myself\n\nI enter the guest details, check the dates, and add the arrival note.",
+              "boldPhrases": ["Complete it myself"]
             },
             {
               "id": "B",
               "kind": "chatbot",
-              "text": "I’ve selected total price, room size and bed type, and payment and cancellation terms as the criteria to compare. Here are all 6 eligible room-and-rate packages, listed alphabetically. All meet your room requirements.\n\n- Compact Double — Saver — Thursday–Sunday: $525; Friday–Monday: $555; Saturday–Tuesday: $495; double bed; smaller room; pay now; nonrefundable.\n- Deluxe King — Flexible — Thursday–Sunday: $660; Friday–Monday: $720; Saturday–Tuesday: $645; king bed; larger room; pay at hotel; free cancellation until 48 hours before check-in.\n- Deluxe King — Saver — Thursday–Sunday: $600; Friday–Monday: $660; Saturday–Tuesday: $585; king bed; larger room; pay now; nonrefundable.\n- Junior Suite — Flexible — Thursday–Sunday: $900; Saturday–Tuesday: $870; king bed and separate sitting area; pay at hotel; free cancellation until 48 hours before check-in.\n- Standard Queen — Flexible — Thursday–Sunday: $570; Friday–Monday: $600; Saturday–Tuesday: $540; queen bed; compact room; pay at hotel; free cancellation until 48 hours before check-in.\n- Standard Queen — Saver — Thursday–Sunday: $540; Friday–Monday: $570; Saturday–Tuesday: $510; queen bed; compact room; pay now; nonrefundable.\n\nYou decide which room-and-rate packages to shortlist and which package and dates to choose."
+              "text": "Chatbot prepares; I review\n\nIt enters the saved guest details and selected dates and adds the note. It pauses for my review after each step.",
+              "boldPhrases": ["I review"]
             },
             {
               "id": "C",
               "kind": "chatbot",
-              "text": "Using total price, room size and bed type, and payment and cancellation terms, I’ve narrowed 6 eligible room-and-rate packages to these 2. These give you two rates for the same queen room, so you can trade a lower price for free cancellation.\n\n- Standard Queen — Flexible — Thursday–Sunday: $570; Friday–Monday: $600; Saturday–Tuesday: $540; queen bed; compact room; pay at hotel; free cancellation until 48 hours before check-in.\n- Standard Queen — Saver — Thursday–Sunday: $540; Friday–Monday: $570; Saturday–Tuesday: $510; queen bed; compact room; pay now; nonrefundable.\n\nWhich package and dates would you choose?"
+              "text": "Chatbot prepares; no required review\n\nIt does the same work in one shot and marks the draft ready. I can still edit it.",
+              "boldPhrases": ["no required review"]
+            }
+          ]
+        },
+        {
+          "id": "reservation-recovery",
+          "title": "Recovering from a reservation preparation failure",
+          "context": [
+            {
+              "type": "paragraph",
+              "text": "Imagine you asked the chatbot to prepare the Common Street hotel reservation draft using your saved guest details. The chatbot understood your request, but a temporary error prevented it from preparing the draft. Your details are saved. No reservation was submitted."
+            }
+          ],
+          "question": "What would you try first if the chatbot couldn’t set up the reservation?",
+          "questionBoldPhrases": ["try first","couldn’t set up the reservation"],
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
+          "responseType": "single-choice",
+          "optionLayout": "cards",
+          "options": [
+            {
+              "id": "A",
+              "kind": "chatbot",
+              "text": "Ask the chatbot to try again using my saved information.",
+              "boldPhrases": ["try again using my saved information"]
+            },
+            {
+              "id": "B",
+              "kind": "manual",
+              "text": "Open the booking site and continue myself from where I left off.",
+              "boldPhrases": ["continue myself"]
+            },
+            {
+              "id": "C",
+              "kind": "manual",
+              "text": "Contact customer support and have the chatbot share where I left off and what went wrong.",
+              "boldPhrases": ["Contact customer support"]
             },
             {
               "id": "D",
+              "kind": "manual",
+              "text": "Pause or stop for now.",
+              "boldPhrases": ["Pause or stop"]
+            }
+          ]
+        },
+        {
+          "id": "rental-car-reservation-draft",
+          "title": "Rental-car reservation",
+          "context": [
+            {
+              "type": "paragraph",
+              "text": "A Beacon Rentals compact car is already selected for Friday–Monday ($270 total). Pickup and return are at the Logan airport rental center at 10 a.m. ET. Your fictional profile has the driver’s name and contact details."
+            },
+            {
+              "type": "paragraph",
+              "text": "Nothing will be booked or paid for."
+            }
+          ],
+          "question": "How would you want the chatbot to help you set up this reservation?",
+          "questionBoldPhrases": ["set up this reservation"],
+          "choiceInstruction": "Focus on how much of the setup you’d want to handle yourself and whether you’d want to review the chatbot’s work.",
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
+          "responseType": "single-choice",
+          "options": [
+            {
+              "id": "A",
+              "kind": "manual",
+              "text": "Complete it myself\n\nI enter the driver details and check the pickup and return information.",
+              "boldPhrases": ["Complete it myself"]
+            },
+            {
+              "id": "B",
               "kind": "chatbot",
-              "text": "After comparing total price, room size and bed type, and payment and cancellation terms, I shortlisted the options and selected the Standard Queen — Flexible package for Saturday–Tuesday at $540 total. It has a queen bed and private bathroom in a compact room. You pay at the hotel and can cancel free until 48 hours before check-in.\n\nIt meets your preference for cancellation flexibility and payment at the hotel for $30 more than the Saver rate for the same room and dates.\n\nThis is the final selection. No reservation or payment has been made."
+              "text": "Chatbot prepares; I review\n\nIt enters the saved driver details and selected pickup and return information. It pauses for my review after each step.",
+              "boldPhrases": ["I review"]
+            },
+            {
+              "id": "C",
+              "kind": "chatbot",
+              "text": "Chatbot prepares; no required review\n\nIt does the same work in one shot and marks the draft ready. I can still edit it.",
+              "boldPhrases": ["no required review"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "title": "Completing the payment",
+      "introduction": [
+        {
+          "type": "paragraph",
+          "text": "Imagine you’re at checkout for a trip reservation you’ve already reviewed."
+        }
+      ],
+      "summary": [
+        {
+          "label": "Scope",
+          "value": "Hypothetical checkout only. No real payment will be made."
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "complete-payment",
+          "title": "Completing the payment",
+          "context": [
+            {
+              "type": "paragraph",
+              "text": "Imagine you’re at checkout for a trip reservation you’ve already reviewed. No real payment will be made."
+            },
+            {
+              "type": "paragraph",
+              "text": "In all three options, you complete any required bank or payment-account authentication yourself. If the chatbot is handling payment and the price or reservation changes, it asks for your approval before paying."
+            }
+          ],
+          "question": "How would you want the chatbot to help at checkout?",
+          "questionBoldPhrases": ["help at checkout"],
+          "choiceInstruction": "Focus on who you’d want to submit the payment and when you’d want to confirm it.",
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
+          "responseType": "single-choice",
+          "options": [
+            {
+              "id": "A",
+              "kind": "manual",
+              "text": "Pay myself\n\nI choose or enter my payment method and submit the payment myself.",
+              "boldPhrases": ["Pay myself"]
+            },
+            {
+              "id": "B",
+              "kind": "chatbot",
+              "text": "Chatbot prepares; I confirm\n\nThe chatbot prepares the payment using my authorized payment method. It shows me the final total and payment method, then submits only after I confirm.",
+              "boldPhrases": ["I confirm"]
+            },
+            {
+              "id": "C",
+              "kind": "chatbot",
+              "text": "Chatbot pays without asking again\n\nThe chatbot submits the payment using my authorized payment method without asking for another confirmation, but only if the reservation and total match what I already approved.",
+              "boldPhrases": ["pays without asking again"]
+            }
+          ]
+        },
+        {
+          "id": "payment-recovery",
+          "title": "Recovering from a payment failure",
+          "context": [
+            {
+              "type": "paragraph",
+              "text": "Imagine you’ve reviewed the trip total and authorized the chatbot to submit payment. The chatbot understood your request, but a temporary error prevented it from submitting the payment. Your checkout is saved. No payment was submitted."
+            }
+          ],
+          "question": "What would you try first if the chatbot couldn’t submit the payment?",
+          "questionBoldPhrases": ["try first","couldn’t submit the payment"],
+          "followUp": "Why did you choose this approach?",
+          "followUpBoldPhrases": ["Why"],
+          "responseType": "single-choice",
+          "optionLayout": "cards",
+          "options": [
+            {
+              "id": "A",
+              "kind": "chatbot",
+              "text": "Ask the chatbot to try the payment again.",
+              "boldPhrases": ["try the payment again"]
+            },
+            {
+              "id": "B",
+              "kind": "manual",
+              "text": "Open the payment page and retry the payment myself.",
+              "boldPhrases": ["retry the payment myself"]
+            },
+            {
+              "id": "C",
+              "kind": "manual",
+              "text": "Contact customer support and have the chatbot share where I left off and what went wrong.",
+              "boldPhrases": ["Contact customer support"]
+            },
+            {
+              "id": "D",
+              "kind": "manual",
+              "text": "Pause or stop for now.",
+              "boldPhrases": ["Pause or stop"]
             }
           ]
         }
